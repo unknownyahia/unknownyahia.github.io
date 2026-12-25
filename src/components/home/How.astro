@@ -1,26 +1,54 @@
 ---
-import { me } from '../../data/site';
+/** How the work is done: the back of the watch with nine principles, twelve working rules, and the loop on five real mistakes. */
+import { loop, mistakes, onRecord, principles, rules } from '../../data/principles';
+import { arc } from '../../lib/geometry';
+import CaseBack from '../CaseBack.astro';
 
-const log = [
-  ['Eighty tests that had passed hid the one that had failed', 'AERIS', 'Two versions of Node write test results in two forms, and AERIS knew only one. Now a test makes sure that a failed check always shows the test that failed.'],
-  ['“Doha” meant only the old town', 'Tuhfa', '“Restaurants in Doha” left out West Bay and The Pearl. The example in the tests was “museums in Doha”, and the museums are in the old town. Now both are in the tests.'],
-  ['A motor was shown as a battery', 'AERIS', 'The page never asked what kind of part it showed. A motor has its own page now, and a test says that nobody guesses its health.'],
-  ['The scheduled job failed in silence', 'ClearPlate', 'The system recorded every problem and told nobody. Now a health check follows every run and sends a message to the Mac.'],
-  ['White signs on a white sun', 'Tuhfa', 'On the phone, the bell stood on the sun. The test for contrast read words, and a bell is not a word. Now it reads signs, too.'],
-];
+const quarters = loop.map((_, i) => arc(15, i * 90 + 9, i * 90 + 81));
+/** The proof, cut at the words that are its link. */
+const nine = principles.map(({ title, proof, see }) => {
+  const [before, after = ''] = see ? proof.split(see.words) : [proof];
+  return { title, before, see, after };
+});
 ---
 
 <section id="how" data-ground="silver" aria-labelledby="how-name">
   <div class="wrap stack">
-    <div class="two">
-      <h2 id="how-name">The mistakes stay on the record</h2>
-      <p class="lead">Five of the projects keep a log of what went wrong, why, and what stops it from coming back. The decisions stand beside it, with the ways not taken. By {me.asOf} that made 287 mistakes and 236 decisions.</p>
+    <div class="pair">
+      <div class="side">
+        <h2 id="how-name">Nine principles make it tick</h2>
+        <p class="lead">This is the back of the watch: how I&nbsp;work. I&nbsp;hold everything I&nbsp;build to these principles, and each one comes with a proof.</p>
+        <div class="turns"><CaseBack /></div>
+      </div>
+      <div>
+        <ol class="nine">
+          {nine.map(({ title, before, see, after }, i) => (
+            <li class:list={{ on: i === 0 }}><h3>{title}</h3><p>{before}{see && <a href={see.href}>{see.words}</a>}{after}</p></li>
+          ))}
+        </ol>
+        <details class="rules">
+          <summary><span class="go">And twelve working rules</span></summary>
+          <ol>{rules.map((rule) => <li>{rule}</li>)}</ol>
+        </details>
+      </div>
+    </div>
+
+    <div class="pair" id="loop">
+      <h3>The loop, on five real mistakes</h3>
+      <p class="lead">Five of the projects keep a log of what went wrong, why, and what stops it from coming back. {onRecord.mistakes} mistakes are in there so far. The loop is <a href="https://www.principles.com/">Ray&nbsp;Dalio’s</a>. The mistakes are my own.</p>
     </div>
     <div class="log">
-      {log.map(([what, where, why], i) => (
+      {mistakes.map(({ what, where, steps }, i) => (
         <details name="log" open={i === 1}>
           <summary><span>{what}</span><span class="where">{where}</span></summary>
-          <p>{why}</p>
+          <ol class="fours">
+            {steps.map((text, n) => (
+              <li>
+                <svg viewBox="-20 -20 40 40" aria-hidden="true">{quarters.map((d, q) => <path class:list={{ done: q < n, now: q === n }} d={d} />)}</svg>
+                <div><strong>{loop[n]}</strong><p>{text}</p></div>
+              </li>
+            ))}
+          </ol>
         </details>
       ))}
     </div>
@@ -29,15 +57,48 @@ const log = [
 </section>
 
 <style>
-  .two { align-items: end; }
-  h2 { font-size: clamp(2.875rem, 5.9vw, 5.25rem); line-height: .98; font-weight: 600; letter-spacing: -.045em; }
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 2.5rem clamp(2.5rem, 5vw, 5rem); }
+  .side { display: grid; grid-template-rows: auto auto 1fr; gap: 1.5rem; }
+  h2 { font-size: clamp(2.875rem, 5vw, 4.5rem); line-height: .98; font-weight: 600; letter-spacing: -.045em; text-wrap: balance; }
+  .nine a, .lead a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+  @media (hover: hover) { .nine a:hover, .lead a:hover { text-decoration-thickness: 2px; } }
+  .turns > :global(svg) { position: sticky; top: 1.5rem; }
+
+  .nine > li { position: relative; padding: .8125rem 2rem .875rem 0; border-top: var(--line); }
+  .nine h3 { font-size: 1.5rem; line-height: 1.25; font-weight: 600; letter-spacing: -.015em; text-wrap: balance; }
+  .nine p { max-width: 38em; margin-top: .125rem; font-size: 1.125rem; line-height: 1.45; text-wrap: pretty; }
+  /* The bead of the watch marks the same principle here. */
+  .nine > li::after { content: ''; position: absolute; top: 1.375rem; right: .125rem; width: .75rem; aspect-ratio: 1; border-radius: 50%; background: var(--bead); scale: 0; transition: scale .3s cubic-bezier(.3, 1.6, .5, 1); }
+  .nine > .on::after { scale: 1; }
+
+  .rules { padding-top: 1.25rem; border-top: var(--line); }
+  .rules summary { width: fit-content; border-radius: 99px; }
+  .rules[open] .go { background-color: var(--on); color: var(--bg); }
+  .rules ol { display: grid; gap: .75rem; padding-top: 1.5rem; counter-reset: rule; }
+  .rules li { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); font-size: 1.125rem; line-height: 1.45; text-wrap: pretty; counter-increment: rule; }
+  .rules li::before { content: counter(rule); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  #loop { margin-top: clamp(1.5rem, 4.5vw, 4rem); scroll-margin-top: 3.5rem; align-items: end; }
+  #loop h3 { font-size: clamp(2.125rem, 3.6vw, 3.25rem); line-height: 1; font-weight: 600; letter-spacing: -.04em; text-wrap: balance; }
   .log { border-bottom: var(--line); }
-  details { border-top: var(--line); }
-  summary { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .125rem 2rem; padding: .8125rem 0; cursor: pointer; list-style: none; font-size: clamp(1.4375rem, 2.6vw, 2.3125rem); line-height: 1.2; letter-spacing: -.015em; }
+  .log details { border-top: var(--line); }
+  summary { cursor: pointer; list-style: none; }
   summary::-webkit-details-marker { display: none; }
+  .log summary { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .125rem 2rem; padding: .75rem 0; font-size: clamp(1.375rem, 2.2vw, 1.875rem); line-height: 1.2; letter-spacing: -.015em; }
   .where { font-size: 1.125rem; letter-spacing: 0; }
-  details p { max-width: 40em; padding-bottom: 1.25rem; font-size: 1.3125rem; text-wrap: pretty; }
+  .fours { padding: .5rem 0 1.625rem; }
+  .fours li { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: .875rem; font-size: 1.125rem; line-height: 1.45; text-wrap: pretty; }
+  .fours path { fill: none; stroke: currentColor; stroke-width: 5.5; stroke-opacity: .2; }
+  .fours .done { stroke-opacity: 1; }
+  .fours .now { stroke: var(--bead); stroke-opacity: 1; }
   .mine { max-width: 33em; }
+
+  @media (max-width: 959px) {
+    .pair { grid-template-columns: minmax(0, 1fr); }
+    #loop { gap: 1.25rem; }
+    .turns { width: min(100%, 30rem); justify-self: center; }
+    .turns > :global(svg) { position: static; }
+  }
 
   /* The answer opens smoothly where the browser can do that. */
   @supports (interpolate-size: allow-keywords) {
@@ -46,3 +107,21 @@ const log = [
     details[open]::details-content { height: auto; }
   }
 </style>
+
+<script>
+  /** Pointing at a principle, with the mouse or the keyboard, turns the back of the watch the short way round until its name stands under the bead. */
+  const steel = document.querySelector<SVGElement>('.case-back .steel');
+  const names = [...document.querySelectorAll('.case-back .name')];
+  const rows = [...document.querySelectorAll('.nine > li')];
+  let turn = 0;
+  for (const [i, row] of rows.entries()) {
+    const point = () => {
+      const goal = (-360 / rows.length) * i;
+      turn += ((((goal - turn) % 360) + 540) % 360) - 180;
+      steel?.style.setProperty('--turn', `${turn}deg`);
+      for (const list of [names, rows]) list.forEach((item, n) => item.classList.toggle('on', n === i));
+    };
+    row.addEventListener('pointerenter', point);
+    row.addEventListener('focusin', point);
+  }
+</script>

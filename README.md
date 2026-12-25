@@ -11,6 +11,7 @@
 ## Worth a look
 
 - **The watch is no picture.** It is drawn from numbers: real inspection visits, real places in Qatar, the syllables of a real line of verse. The bead shows the second, and the middle dial the time in Qatar.
+- **It has a back, too.** Nine principles are engraved in the steel, and behind the glass runs the loop. Whichever principle one points at turns to the top.
 - **One line of verse can be broken.** Choose another last word, and the page shows where the meter breaks: at the word that [Khalīl’s](https://github.com/unknownyahia/khalil-arabic-poetry) verifier names.
 - **Names travel.** From one page to the next, a project’s name and its dial move to their new place. Browsers that cannot do that just change the page.
 - **The small watch follows.** Its bead shows how far down the page one is, and a click leads back to the top. It never lies on what somebody reads.
@@ -23,11 +24,12 @@
 | --- | --- |
 | Names, links, the email address, the line next to the watch | [src/data/site.ts](src/data/site.ts) |
 | The public code of a project | `code` in the same file. As long as it is `null`, the project has no button for it, and the footer does not count it |
+| The principles, the working rules, the mistakes | [src/data/principles.ts](src/data/principles.ts) |
 | A part of the first page | [src/components/home](src/components/home) |
 | The page of a project | [src/pages/projects](src/pages/projects) |
 | Colours, letters, widths | [src/styles/site.css](src/styles/site.css) |
 | Pictures | [src/assets](src/assets). The build makes the small and the large sizes |
-| The date below the numbers | `asOf` in [src/data/site.ts](src/data/site.ts), after you have compared the numbers with the projects |
+| The date below the numbers | `asOf` in [src/data/site.ts](src/data/site.ts), after you have compared the numbers with the projects. The mistakes and decisions are counted in `onRecord` in [src/data/principles.ts](src/data/principles.ts) |
 
 After a name, a colour or a dial has changed, `npm run cards` draws the pictures for shared links again.
 
@@ -61,6 +63,7 @@ By [Yahia Zagad](https://github.com/unknownyahia), with [Astro](https://astro.bu
 
 ## What belongs to others
 
+- The loop behind the glass: after the five-step process of [Ray Dalio](https://www.principles.com/).
 - The letters: [Kumbh Sans](https://github.com/xconsau/KumbhSans), [Amiri](https://github.com/aliftype/amiri) and [Reem Kufi](https://github.com/aliftype/reem-kufi), under the SIL Open Font License.
 - The coast on Tuhfa’s dial: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL. The places on it: [Overture Maps](https://overturemaps.org/).
 - The inspection visits: [Wake County Open Data](https://data-wake.opendata.arcgis.com/), CC BY 4.0.

@@ -1,0 +1,58 @@
+---
+/**
+ * The back of the watch. The nine principles are engraved in the steel, and behind the glass runs the loop.
+ * The steel turns until the principle that somebody points at stands under the bead (the script in home/How.astro).
+ * Everything on it also stands next to it as text, so whoever has the page read aloud does not hear it twice.
+ */
+import { loop, principles } from '../data/principles';
+import { arc, range, spoke } from '../lib/geometry';
+
+const share = 360 / principles.length;
+---
+
+<svg class="case-back" viewBox="-400 -400 800 800" aria-hidden="true">
+  <defs><path id="engraved" d={arc(304, -45, 45)} /></defs>
+  <circle r="397" fill="#a9b5ba" />
+  <g class="steel">
+    <circle r="386" fill="#c9d1d5" />
+    <g fill="none" stroke="#bdc7cb" stroke-width="1.5">{range(7).map((i) => <circle r={374 - i * 16} />)}</g>
+    <path d={principles.map((_, i) => spoke(364, 388, (i + 0.5) * share)).join('')} stroke="#a9b5ba" stroke-width="34" />
+    {principles.map(({ short }, i) => (
+      <g transform={`rotate(${i * share})`}><text class:list={['name', { on: i === 0 }]}><textPath href="#engraved" startOffset="50%">{short}</textPath></text></g>
+    ))}
+  </g>
+  <circle r="253" fill="#a9b5ba" /><circle r="242" fill="#0e1e27" />
+  <g fill="none" stroke-width="26">{loop.map((_, i) => <path class={`quarter quarter-${i + 1}`} d={arc(194, i * 90 + 5, i * 90 + 85)} />)}</g>
+  {loop.map((step, i) => <text class={`step step-${i + 1}`} y={i * 54 - 68}>{step}</text>)}
+  <circle cy="-391" r="10" fill="#ff5a1f" />
+</svg>
+
+<style>
+  .case-back { width: 100%; overflow: visible; }
+  text { font-family: var(--font-text); text-anchor: middle; }
+  .steel { transform: rotate(var(--turn, 0deg)); transition: transform .8s cubic-bezier(.3, 1.2, .4, 1); }
+  .name { font-size: 30px; font-weight: 500; fill: #4a5a63; transition: fill .3s; }
+  .name.on { fill: #0e1e27; font-weight: 600; }
+  .step { font-size: 40px; font-weight: 500; fill: #fff; }
+
+  /* The loop: every three seconds the next quarter closes. Without motion it stands still, closed. */
+  .quarter { stroke: #d7dcde; }
+  .quarter-4 { stroke: #ff5a1f; }
+  @media (prefers-reduced-motion: no-preference) {
+    .step { animation: step 12s infinite; }
+    .step-2 { animation-delay: -9s; }
+    .step-3 { animation-delay: -6s; }
+    .step-4 { animation-delay: -3s; }
+    .quarter-1 { animation: quarter-1 12s infinite; }
+    .quarter-2 { animation: quarter-2 12s infinite; }
+    .quarter-3 { animation: quarter-3 12s infinite; }
+    .quarter-4 { animation: quarter-4 12s infinite; }
+  }
+  @keyframes step { 0%, 23% { fill: #fff; } 25%, 98% { fill: #788b95; } 100% { fill: #fff; } }
+  @keyframes quarter-1 { 0%, 23% { stroke: #ff5a1f; } 25%, 98% { stroke: #d7dcde; } 100% { stroke: #ff5a1f; } }
+  @keyframes quarter-2 { 0%, 23% { stroke: #2b3d47; } 25%, 48% { stroke: #ff5a1f; } 50%, 98% { stroke: #d7dcde; } 100% { stroke: #2b3d47; } }
+  @keyframes quarter-3 { 0%, 48% { stroke: #2b3d47; } 50%, 73% { stroke: #ff5a1f; } 75%, 98% { stroke: #d7dcde; } 100% { stroke: #2b3d47; } }
+  @keyframes quarter-4 { 0%, 73% { stroke: #2b3d47; } 75%, 98% { stroke: #ff5a1f; } 100% { stroke: #2b3d47; } }
+
+  @media (max-width: 599px) { .name { font-size: 32px; } .step { font-size: 42px; } }
+</style>

@@ -1,5 +1,6 @@
 /** The parts of the site that move or answer. */
 import { expect, test } from '@playwright/test';
+import { loop, mistakes, principles, rules } from '../src/data/principles';
 import { ids, me, pageOf, projects } from '../src/data/site';
 
 test('the watch shows the time in Qatar, and says what each dial is about', async ({ page }) => {
@@ -37,7 +38,7 @@ test('a dial leads to its project, and the small watch leads back', async ({ pag
   await page.goto('/');
   const small = page.getByRole('link', { name: 'Back to the watch at the top' });
   await expect(small).toBeHidden();
-  await page.getByRole('link', { name: /^Khalīl/ }).click();
+  await page.locator('.dial[data-dial=khalil]').click();
   await expect(page.locator('#khalil')).toBeInViewport();
   await expect(small).toBeVisible();
   await expect(small).toHaveAttribute('data-at', 'khalil');
@@ -98,6 +99,53 @@ test('the bars say how many visits a month had', async ({ page }) => {
   await expect(readout).toHaveText('April 2025: 385 inspection visits');
   await page.mouse.move(1, 1);
   await expect(readout).toHaveText('January 2024: 707 inspection visits');
+});
+
+test('the back of the watch turns to the principle that somebody points at', async ({ page }) => {
+  await page.goto('/');
+  const back = page.locator('.case-back');
+  const rows = page.locator('#how .nine > li');
+  await expect(rows).toHaveCount(principles.length);
+  /** Whether the name of this principle stands under the bead: in the middle, and at the top. */
+  const onTop = (i: number) => back.evaluate((watch, n) => {
+    const { left, top, width } = watch.getBoundingClientRect();
+    const name = watch.querySelectorAll('.name')[n]?.getBoundingClientRect();
+    if (!name) return false;
+    return Math.abs(name.left + name.width / 2 - left - width / 2) < width / 100 && name.top - top < width / 4;
+  }, i);
+  expect(await onTop(0)).toBe(true);
+  for (const i of [3, 8, 1]) {
+    await rows.nth(i).hover();
+    await expect.poll(() => onTop(i)).toBe(true);
+    expect(await onTop(0)).toBe(false);
+  }
+  // The keyboard goes from proof to proof.
+  await rows.nth(4).getByRole('link').focus();
+  await expect.poll(() => onTop(4)).toBe(true);
+
+  // No name runs into its neighbour: nine of them share a circle with a radius of 304.
+  const longest = await back.locator('.name').evaluateAll((names) => Math.max(...names.map((name) => (name as unknown as SVGTextElement).getComputedTextLength())));
+  expect(longest).toBeLessThan((2 * Math.PI * 304) / principles.length - 12);
+});
+
+test('the working rules unfold', async ({ page }) => {
+  await page.goto('/');
+  const all = page.locator('#how .rules li');
+  await expect(all).toHaveCount(rules.length);
+  await expect(all.first()).toBeHidden();
+  await page.getByText('And twelve working rules').click();
+  await expect(all.first()).toBeVisible();
+  await expect(all.last()).toBeVisible();
+});
+
+test('a mistake opens with the four steps of the loop, and closes the one before', async ({ page }) => {
+  await page.goto('/');
+  const log = page.locator('#how .log details');
+  await expect(log).toHaveCount(mistakes.length);
+  await expect(log.nth(1).getByText('Push through')).toBeVisible();
+  await log.nth(3).locator('summary').click();
+  for (const step of loop) await expect(log.nth(3).getByText(step, { exact: true })).toBeVisible();
+  await expect(log.nth(1).getByText('Push through')).toBeHidden();
 });
 
 test('a project has a button for its code only when its code is public', async ({ page }) => {
