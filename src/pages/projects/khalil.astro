@@ -8,9 +8,12 @@ import Part from '../../components/Part.astro';
 import Results from '../../components/Results.astro';
 import Shot from '../../components/Shot.astro';
 import Steps from '../../components/Steps.astro';
+import { projects } from '../../data/site';
 import Project from '../../layouts/Project.astro';
 
 const sizes = '(max-width: 899px) 94vw, 41rem';
+/** Where the live page weighs what a visitor types. */
+const own = `${projects.khalil.live?.href}#own`;
 ---
 
 <Project
@@ -32,14 +35,15 @@ const sizes = '(max-width: 899px) 94vw, 41rem';
     <Steps
       steps={[
         ['Write', 'The model is asked for five poems that are unlike one another, each on an image of its own.'],
-        ['Weigh', 'The verifier reads each line exactly as it is marked. Nothing a model says about its own scansion counts.'],
+        ['Weigh', 'The verifier reads each line exactly as its vowels are marked. Nothing a model says about its own scansion counts.'],
         ['Read', 'Every line can be cut into its feet. One that does not scan names the word where it breaks.'],
       ]}
     />
     <div class="two shots">
       <Shot class="shot studio" src={five} alt="The studio in Arabic: five poems on a caravan crossing the desert, each with its verdict" {sizes} />
-      <Shot class="shot studio" src={weigh} alt="The studio weighs two lines by al-Mutanabbī and underlines the word that breaks the second" {sizes} />
+      <Shot class="shot studio" src={weigh} alt="The studio weighs two lines by al-Mutanabbī. A word in the second was changed, and the studio underlines it: there the meter breaks" {sizes} />
     </div>
+    <p class="lead">In the second picture, one word of a line by al-Mutanabbī was changed, and the verifier finds it. <a href={own}>Weigh a line of your own</a>: the same verifier runs in your browser.</p>
   </Part>
 
   <Drawing id="khalil" src={drawing} alt="Khalīl’s architecture: the studio page, the doors to the models, the verifier and the tests against real verse">Any model writes, and the same verifier weighs. The numbers follow one request.</Drawing>
@@ -51,7 +55,8 @@ const sizes = '(max-width: 899px) 94vw, 41rem';
       rows={[
         ['Do poems by Claude Opus 5.6 keep the meter and the rhyme?', 'All 265 of them'],
         ['Does a scanner written by other people agree?', 'On 792 of 795 lines'],
-        ['Does it know the meter of real lines it had never seen?', 'Of 1,840 in 2,100'],
+        ['Are they good poems?', 'One reader would publish 7 of 16 as they are'],
+        ['Does the verifier know the meter of real lines it had never seen?', 'Of 1,840 in 2,100'],
         ['Does a small free model keep the meter?', 'No. In 0 lines of 40'],
       ]}
     />
@@ -61,6 +66,7 @@ const sizes = '(max-width: 899px) 94vw, 41rem';
     <Lines
       lines={[
         'One friend who knows the classical meters has judged the poems. One friend is not a panel.',
+        'GPT and Gemini can be chosen, but have not been tried yet.',
         'The verifier still misreads, or cannot read, about one real line in nine.',
         'No scholar of Arabic verse has checked its rules.',
       ]}
@@ -73,5 +79,6 @@ const sizes = '(max-width: 899px) 94vw, 41rem';
   blockquote { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 .9em; font-family: var(--font-verse); font-weight: 400; font-size: clamp(2.125rem, 5vw, 4.5rem); line-height: 1.8; }
   figcaption { max-width: 34em; text-wrap: balance; }
   .shots { gap: 1.75rem; align-items: start; }
+  .lead a { font-weight: 500; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .28em; }
   .shots :global(.studio) { aspect-ratio: 1280 / 1050; object-fit: cover; object-position: top; }
 </style>
