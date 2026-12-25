@@ -35,8 +35,8 @@ import Project from '../../layouts/Project.astro';
       steps={[
         ['A developer asks for it', 'In a form or a small file, and sees exactly what will change.'],
         ['Somebody else approves it', 'Never the one who asked. The approval counts for this exact commit.'],
-        ['The merge service checks again', 'Approval, policy and the signature of the image, right before the merge. Nobody else can change the branch.'],
-        ['The cluster takes it, and only from there', 'An admission rule refuses it from anybody else, even from an administrator.'],
+        ['The merge service checks again', 'Approval, policy and the signature of the image, right before the merge. Outside an emergency, nobody else can change the branch.'],
+        ['The cluster takes it, and only from there', 'Whoever tries it with kubectl is refused by an admission rule, even an administrator.'],
         ['It is called Ready when it is proven', 'Every Pod carries the ID of its release, and each one has to be seen ready.'],
       ]}
     />
@@ -49,10 +49,11 @@ import Project from '../../layouts/Project.astro';
       title="What was measured"
       head={['What was tried', 'What came out']}
       rows={[
-        ['From the merge until the new version is proven on all three Pods, 30 times', '27.8 seconds in the median'],
+        ['From the merge to the proof on all three Pods, 30 times', '27.8 seconds in the median. With plain kubectl: 8.0'],
         ['Requests to an app during 60 updates', 'None of 15,633 lost'],
+        ['A worker node crashes, 3 times', 'All Pods back after 5.9 minutes at most. Meanwhile 1,135 of 14,127 requests failed'],
         ['Faults caused on purpose', '28 kinds. Each ended as it should'],
-        ['Cluster, database, Git server and registry lost at once', 'A new cluster ran after 5.9 minutes'],
+        ['Cluster, database, Git server and registry lost at once', 'A new cluster ran from the backups after 5.9 minutes. The last 45 seconds of work were lost'],
         ['One request a second to the API, for 8 hours', '28,800 of 28,800 good answers'],
       ]}
     />
@@ -71,6 +72,8 @@ import Project from '../../layouts/Project.astro';
         'It is a lab. There is no TLS, and nobody is called when an alert fires.',
         'It runs one kind of app: an HTTP service that keeps no data.',
         'It checks who has built an image, but does not build any.',
+        'Two ways around the review are known. An administrator could delete the admission rule, and a gap of a few seconds is left before the merge.',
+        'No person has followed its guide yet, only AI agents.',
       ]}
     />
   </Part>

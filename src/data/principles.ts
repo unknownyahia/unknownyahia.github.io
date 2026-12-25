@@ -66,7 +66,7 @@ export const principles: Principle[] = [
   {
     short: 'Measure',
     title: 'Measure performance objectively',
-    proof: 'A number decides, not a feeling. Sanad lost none of 15,633 requests while its apps were updated 60 times.',
+    proof: 'A number decides, not a feeling. Sanad lost none of 15,633 requests while an app was updated 60 times.',
     see: on('sanad'),
   },
 ];

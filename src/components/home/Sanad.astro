@@ -22,14 +22,16 @@ const rings = [
     </div>
     <ol class="chain">{rings.map(([what, who, when]) => <li><span>{what}</span><strong>{who}</strong><span>{when}</span></li>)}</ol>
     <div class="facts">
-      <p class="fact">An app was updated <strong>60 times</strong> under load. It lost <strong>none of 15,633</strong> requests.</p>
+      <p class="fact">An app was updated <strong>60 times</strong> while it answered requests. It lost <strong>none of 15,633</strong>.</p>
       <p class="fact"><strong>28 kinds</strong> of faults were caused on purpose. Each ended as it should.</p>
-      <p class="fact">Cluster, database and Git server were lost at once. After <strong>5.9 minutes</strong> a new cluster ran.</p>
+      <p class="fact">Cluster, database and Git server were lost at once. After <strong>5.9 minutes</strong> a new cluster ran from the backups.</p>
     </div>
   </div>
 </section>
 
 <style>
+  /* A little narrower than usual, so that three buttons fit beside it. */
+  .intro { --measure: 48rem; }
   .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1.25rem 3.5rem; }
   .chain { display: flex; margin-block: .375rem; text-align: center; font-size: 1.125rem; line-height: 1.3; }
   li { --ring: #f8dce6; flex: 1 1 0; display: grid; border: 7px solid var(--ring); border-radius: 999px; padding: 2.75rem 1.25rem 2.625rem; color: #f8dce6; }

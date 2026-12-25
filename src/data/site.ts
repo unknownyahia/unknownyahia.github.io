@@ -15,7 +15,7 @@ export interface Project {
   arabic?: string;
   /** Its public code. `null` as long as there is none: then the pages show no button for it, and the footer does not count it. */
   code: string | null;
-  /** Something a visitor can try or read right away. */
+  /** Something a visitor can try, read or watch right away. */
   live?: { href: string; label: string };
   /** What stands next to the watch while somebody points at its small dial. */
   tell: string;
@@ -35,6 +35,7 @@ const all = {
     name: 'Sanad',
     arabic: 'سند',
     code: 'https://github.com/unknownyahia/sanad',
+    live: { href: 'https://github.com/unknownyahia/sanad#a-change-a-failure-and-the-way-back', label: 'Watch the film' },
     tell: 'Every running version leads back to who asked for it. Five rings close, one after the other.',
     about: 'A platform that deploys apps to Kubernetes through reviewed changes. Every running version leads back to who asked for it and who approved it.',
   },
