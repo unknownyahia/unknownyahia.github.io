@@ -25,10 +25,10 @@ const half = '(max-width: 899px) 94vw, 41rem';
 >
   <Fragment slot="lead">The battery of a large farm drone can weigh more than ten kilograms, and it gets weaker with every flight. At some point somebody has to decide: keep flying it, give it an easier job on the ground, repair it or recycle it. AERIS is a web app for that person.</Fragment>
   <Fragment slot="pictures">
-    <Shot class="shot" src={batteries} alt="39 batteries as cells, each filled to what is left, in green, orange and red" sizes="(max-width: 1440px) 94vw, 85rem" quality={80} />
+    <Shot class="shot" src={batteries} alt="39 made-up batteries as cells, each filled to what is left, in green, orange and red" sizes="(max-width: 1440px) 94vw, 85rem" quality={80} />
     <div class="two">
-      <Shot class="shot" src={arabic} alt="The page of a battery in Arabic, from right to left: 83 percent are left" sizes={half} />
-      <Shot class="shot" src={decisions} alt="Nine of eleven decisions turned out well: how the decisions of a year went" sizes={half} />
+      <Shot class="shot" src={arabic} alt="The page of a battery in Arabic, from right to left: 83 percent of its capacity is left" sizes={half} />
+      <Shot class="shot" src={decisions} alt="How the decisions of a year turned out in the sample company: nine of eleven went well" sizes={half} />
     </div>
   </Fragment>
 
@@ -61,9 +61,10 @@ const half = '(max-width: 899px) 94vw, 41rem';
   <Part title="Not proven yet" close>
     <Lines
       lines={[
+        'Everything you see in it is made up: the company, its people, its batteries and their tests.',
         'No real battery, battery tester or drone was ever connected. The flight is a simulation.',
         'The test method is a draft that no expert has signed, and no lawyer has read the passport.',
-        'Nobody has opened it on a real phone yet.',
+        'Nobody has opened it on a real phone yet, and the full start was tried on Linux only.',
       ]}
     />
   </Part>

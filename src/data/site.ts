@@ -50,6 +50,7 @@ const all = {
   aeris: {
     name: 'AERIS',
     code: 'https://github.com/unknownyahia/aeris',
+    live: { href: 'https://github.com/unknownyahia/aeris/blob/main/docs/pictures/aeris.gif', label: 'Watch the film' },
     tell: 'How much life is left in a drone battery, and how sure that is. This one holds 56%.',
     about: 'A web app for the people who look after drone batteries: how much life is left, how sure that is, and what should happen next.',
   },
