@@ -1,0 +1,49 @@
+---
+import AerisPart from '../components/home/Aeris.astro';
+import ClearPlatePart from '../components/home/ClearPlate.astro';
+import Foot from '../components/home/Foot.astro';
+import Hero from '../components/home/Hero.astro';
+import How from '../components/home/How.astro';
+import KhalilPart from '../components/home/Khalil.astro';
+import MingrovePart from '../components/home/Mingrove.astro';
+import RunnerPart from '../components/home/Runner.astro';
+import SanadPart from '../components/home/Sanad.astro';
+import SmallWatch from '../components/home/SmallWatch.astro';
+import TuhfaPart from '../components/home/Tuhfa.astro';
+import { me } from '../data/site';
+import Page from '../layouts/Page.astro';
+
+const about = 'Yahia Zagad builds systems that check a claim before they show it: a verse, a release, a battery, a forecast. Seven projects, with what was measured and what is not proven yet.';
+---
+
+<Page
+  title={me.name}
+  about={about}
+  ground="silver"
+  facts={{ '@type': 'ProfilePage', mainEntity: { '@type': 'Person', name: me.name, url: Astro.site?.href, description: me.says, sameAs: [me.github] } }}
+>
+  <header class="bar home">
+    <nav aria-label="Main">
+      <div><a href="#runner">Projects</a><a href="#how">How I work</a></div>
+      <div><a href={me.github}>GitHub</a><a href={`mailto:${me.email}`}>Email</a></div>
+    </nav>
+  </header>
+  <main id="main">
+    <Hero />
+    <RunnerPart />
+    <SanadPart />
+    <KhalilPart />
+    <AerisPart />
+    <TuhfaPart />
+    <ClearPlatePart />
+    <MingrovePart />
+    <How />
+  </main>
+  <Foot />
+  <SmallWatch />
+</Page>
+
+<style>
+  /* The first screen is wider than the rest of the page. */
+  .home { --half: 52.5rem; }
+</style>

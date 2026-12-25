@@ -1,0 +1,44 @@
+---
+/** The architecture drawing of a project. On a small screen it moves sideways, and it opens by itself at full size. */
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+import type { Id } from '../data/site';
+import Shot from './Shot.astro';
+
+interface Props {
+  id: Id;
+  src: ImageMetadata;
+  alt: string;
+}
+const { id, src, alt } = Astro.props;
+const sharp = src.format === 'svg';
+const full = sharp ? src.src : (await getImage({ src, format: 'webp', quality: 90, width: src.width })).src;
+---
+
+<section data-ground="silver" data-paper={id} aria-labelledby="built">
+  <div class="wrap">
+    <div class="two"><h2 class="mid" id="built">How it is built</h2><p class="lead"><slot /></p></div>
+    <section class="sheet" tabindex="0" aria-label="The architecture drawing" data-scroll>
+      {sharp
+        ? <img class="drawing" src={src.src} width={src.width} height={src.height} {alt} loading="lazy" decoding="async" />
+        : <Shot class="drawing" {src} {alt} sizes="(max-width: 1040px) 980px, (max-width: 1440px) 94vw, 85rem" widths={[980, 1360, 1960, 2720]} quality={80} />}
+    </section>
+    <p><a href={full}>Open the drawing at full size</a></p>
+  </div>
+</section>
+
+<style>
+  /* Each drawing brings its own paper, and the part around it takes the same colour. */
+  [data-paper='runner'] { --bg: #dfe5e1; }
+  [data-paper='sanad'], [data-paper='tuhfa'] { --bg: #fff; }
+  [data-paper='khalil'] { --bg: #fafaf8; }
+  [data-paper='aeris'] { --bg: #edf0ef; }
+  [data-paper='clearplate'] { --bg: #f3f5f4; }
+  [data-paper='mingrove'] { --bg: #f4f3ec; }
+
+  .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.5rem, 2.8vw, 2.5rem); }
+  .two { gap: .875rem 4rem; align-items: end; }
+  .sheet { overflow-x: auto; }
+  .sheet :global(.drawing) { width: 100%; min-width: 980px; max-width: none; height: auto; }
+  a { font-size: 1.125rem; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .28em; }
+</style>

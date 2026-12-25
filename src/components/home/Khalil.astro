@@ -1,0 +1,101 @@
+---
+/**
+ * A line by al-Mutanabbī in al-wāfir, and its rhythm as the project's verifier cuts it into feet.
+ * "u" is a short syllable and takes one beat, "-" a long one and takes two. "s" is a short one where the meter wants a long one.
+ * With "the moon" the verifier says: the line breaks at الْقَمَرِ.
+ */
+import { projects } from '../../data/site';
+import ArabicName from '../ArabicName.astro';
+import Links from '../Links.astro';
+import Foot from './Rhythm.astro';
+
+const { name } = projects.khalil;
+const words = [
+  { id: 'stars', en: 'the stars', ar: 'النُّجُومِ', second: 'بِمَادُونَنْ', third: 'نُجُومِي', beats: 'u--', says: 'The meter holds. It is al-wāfir, “the abundant”.' },
+  { id: 'pleiades', en: 'the Pleiades', ar: 'الثُّرَيَّا', second: 'بِمَادُونَثْ', third: 'ثُرَيْيَا', beats: 'u--', says: 'The meter holds with this word, too.' },
+  { id: 'moon', en: 'the moon', ar: 'الْقَمَرِ', second: 'بِمَادُونَلْ', third: 'قَمَرِي', beats: 'us-', says: 'Here the line breaks: a short syllable where the meter wants a long one. No model was asked.' },
+];
+---
+
+<section id="khalil" data-ground="khalil" aria-labelledby="khalil-name">
+  <div class="wrap stack">
+    <div class="names"><h2 class="big" id="khalil-name"><span data-name="khalil">{name}</span></h2><ArabicName id="khalil" /></div>
+    <div class="intro">
+      <p class="lead">Any AI model may write the Arabic verse. A verifier written for this project weighs each line against the sixteen classical meters, foot by foot. Change the last word of this one, and see.</p>
+      <Links id="khalil" inside />
+    </div>
+    <div class="verse" dir="rtl">
+      <div>
+        <p class="half" lang="ar">إِذَا غَامَرْتَ فِي شَرَفٍ مَرُومٍ</p>
+        <div class="feet"><Foot beats="u---" heard="إِذَاغَامَرْ" /><Foot beats="u-uu-" heard="تَفِيشَرَفِنْ" /><Foot beats="u--" heard="مَرُومِنْ" /></div>
+      </div>
+      <div class="choices">
+        {words.map(({ id, ar, second, third, beats, says }) => (
+          <div data-word={id}>
+            <p class="half" lang="ar">فَلَا تَقْنَعْ بِمَا دُونَ <b>{ar}</b></p>
+            <div class="feet"><Foot beats="u---" heard="فَلَاتَقْنَعْ" /><Foot beats="u---" heard={second} /><Foot beats={beats} heard={third} /></div>
+            <p class="says" dir="ltr">{says}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="choose">
+      <fieldset>
+        <legend class="heard">The last word of the line</legend>
+        {words.map(({ id, en }, i) => <label><input type="radio" name="word" value={id} id={`word-${id}`} checked={i === 0} /><span>{en}</span></label>)}
+      </fieldset>
+      <p class="fact">“If you risk yourself for an honour worth wanting, do not settle for less than {words.map(({ id, en }) => <span data-word={id} class="en">{en}.”</span>)} After al-Mutanabbī, d. 965</p>
+      <p class="heard" aria-live="polite" data-verdict></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .intro { --measure: 44rem; }
+  .verse { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.125rem clamp(1.5rem, 4.4vw, 4rem); }
+  .half { font-family: var(--font-verse); font-weight: 400; font-size: min(4.9vw, 4.375rem); line-height: 1.9; padding-bottom: .875rem; white-space: nowrap; }
+  .half b { font-weight: 400; }
+  .feet { display: flex; gap: clamp(.5rem, 1.5vw, 1.375rem); }
+  .says { margin-top: .75rem; min-height: 3.25rem; font-size: 1.3125rem; line-height: 1.4; color: #cfe3e0; text-wrap: pretty; }
+
+  .choices { display: grid; }
+  .choices > * { grid-area: 1 / 1; min-width: 0; }
+  [data-word] { visibility: hidden; }
+  .en { display: none; }
+  section:has(#word-stars:checked) [data-word='stars'], section:has(#word-pleiades:checked) [data-word='pleiades'], section:has(#word-moon:checked) [data-word='moon'] { visibility: visible; }
+  section:has(#word-stars:checked) .en[data-word='stars'], section:has(#word-pleiades:checked) .en[data-word='pleiades'], section:has(#word-moon:checked) .en[data-word='moon'] { display: inline; }
+  [data-word='moon'] b { color: #f2a93b; }
+  [data-word='moon'] .says { justify-self: start; background: #f2a93b; color: #0b3236; border-radius: 8px; padding: .625rem 1.125rem .6875rem; font-weight: 600; font-size: 1.1875rem; }
+
+  .choose { margin-top: -.75rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.25rem 3.5rem; }
+  .choose .fact { flex: 0 1 40rem; }
+  fieldset { display: flex; flex-wrap: wrap; gap: .625rem; margin: 0; padding: 0; border: 0; min-width: 0; }
+  label { position: relative; }
+  input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  label span { display: flex; align-items: center; min-height: 3rem; padding: 0 1.375rem; border: var(--line) currentColor; border-radius: 99px; font-weight: 500; font-size: 1.1875rem; transition: background-color .2s, color .2s; }
+  input:checked + span { background: var(--on); color: var(--bg); }
+  input:focus-visible + span { outline: 3px solid var(--on); outline-offset: 4px; }
+
+  @media (max-width: 899px) {
+    .verse { grid-template-columns: minmax(0, 1fr); }
+    .half { font-size: 10vw; }
+    .says { min-height: 5.75rem; }
+  }
+</style>
+
+<script>
+  /** After a new word the line is read once more, beat by beat, from right to left. */
+  const part = document.querySelector('#khalil');
+  const verdict = part?.querySelector('[data-verdict]');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  part?.addEventListener('change', (event) => {
+    const { value } = event.target as HTMLInputElement;
+    const chosen = part.querySelector(`.choices [data-word="${value}"]`);
+    if (!chosen) return;
+    if (verdict) verdict.textContent = chosen.querySelector('.says')?.textContent ?? '';
+    if (calm.matches) return;
+    const beats = chosen.querySelectorAll('[data-beat]');
+    beats.forEach((beat, i) => beat.animate({ opacity: [0.15, 1], transform: ['scaleY(.4)', 'scaleY(1.5)', 'none'] }, { delay: i * 70, duration: 260, fill: 'backwards', easing: 'ease-out' }));
+    chosen.querySelector('.says')?.animate({ opacity: [0, 1] }, { delay: beats.length * 70, duration: 220, fill: 'backwards' });
+  });
+</script>

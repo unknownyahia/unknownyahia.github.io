@@ -1,0 +1,77 @@
+---
+import drawing from '../../assets/khalil-architecture.svg';
+import five from '../../assets/khalil-five.png';
+import weigh from '../../assets/khalil-weigh.png';
+import Drawing from '../../components/Drawing.astro';
+import Lines from '../../components/Lines.astro';
+import Part from '../../components/Part.astro';
+import Results from '../../components/Results.astro';
+import Shot from '../../components/Shot.astro';
+import Steps from '../../components/Steps.astro';
+import Project from '../../layouts/Project.astro';
+
+const sizes = '(max-width: 899px) 94vw, 41rem';
+---
+
+<Project
+  id="khalil"
+  facts={[
+    ['Built with', 'Python, with no framework'],
+    ['Poets', 'Claude, GPT, Gemini, or a free model on your own computer'],
+    ['Meters', 'All sixteen, and their short forms'],
+    ['Licence', 'MIT'],
+  ]}
+>
+  <Fragment slot="lead">You give a subject in your own words, a meter and a rhyme letter. The model you choose writes five poems. Then a verifier with fixed rules scans every line against the grammar of classical Arabic verse, foot by foot, whoever wrote it, and says when it cannot decide.</Fragment>
+  <figure slot="pictures">
+    <blockquote lang="ar" dir="rtl"><span>رَمَى الفَجْرُ الشِّبَاكَ شِبَاكَ نُورٍ</span> <span>فَصَادَ بِهَا الزَّوَارِقَ مِنْ سَدِيمِ</span></blockquote>
+    <figcaption class="lead"><p>“Dawn cast its nets, nets of light, and drew the boats out of the mist.”</p><p>Claude Opus 5.6 wrote it for this project, on fishermen coming home at dawn.</p></figcaption>
+  </figure>
+
+  <Part title="Write, weigh, read">
+    <Steps
+      steps={[
+        ['Write', 'The model is asked for five poems that are unlike one another, each on an image of its own.'],
+        ['Weigh', 'The verifier reads each line exactly as it is marked. Nothing a model says about its own scansion counts.'],
+        ['Read', 'Every line can be cut into its feet. One that does not scan names the word where it breaks.'],
+      ]}
+    />
+    <div class="two shots">
+      <Shot class="shot studio" src={five} alt="The studio in Arabic: five poems on a caravan crossing the desert, each with its verdict" {sizes} />
+      <Shot class="shot studio" src={weigh} alt="The studio weighs two lines by al-Mutanabbī and underlines the word that breaks the second" {sizes} />
+    </div>
+  </Part>
+
+  <Drawing id="khalil" src={drawing} alt="Khalīl’s architecture: the studio page, the doors to the models, the verifier and the tests against real verse">Any model writes, and the same verifier weighs. The numbers follow one request.</Drawing>
+
+  <Part title="What was measured">
+    <Results
+      title="What was measured"
+      head={['The question', 'The answer on 24 December 2026']}
+      rows={[
+        ['Do poems by Claude Opus 5.6 keep the meter and the rhyme?', 'All 265 of them'],
+        ['Does a scanner written by other people agree?', 'On 792 of 795 lines'],
+        ['Does it know the meter of real lines it had never seen?', 'Of 1,840 in 2,100'],
+        ['Does a small free model keep the meter?', 'No. In 0 lines of 40'],
+      ]}
+    />
+  </Part>
+
+  <Part title="Not proven yet" close>
+    <Lines
+      lines={[
+        'One friend who knows the classical meters has judged the poems. One friend is not a panel.',
+        'The verifier still misreads, or cannot read, about one real line in nine.',
+        'No scholar of Arabic verse has checked its rules.',
+      ]}
+    />
+  </Part>
+</Project>
+
+<style>
+  figure { display: grid; gap: 1.25rem; justify-items: center; text-align: center; padding: clamp(1.25rem, 3vw, 2.75rem) 0 clamp(.625rem, 1.6vw, 1.5rem); }
+  blockquote { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 .9em; font-family: var(--font-verse); font-weight: 400; font-size: clamp(2.125rem, 5vw, 4.5rem); line-height: 1.8; }
+  figcaption { max-width: 34em; text-wrap: balance; }
+  .shots { gap: 1.75rem; align-items: start; }
+  .shots :global(.studio) { aspect-ratio: 1280 / 1050; object-fit: cover; object-position: top; }
+</style>

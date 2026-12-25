@@ -1,0 +1,58 @@
+---
+import day from '../../assets/mingrove-day.png';
+import night from '../../assets/mingrove-night.png';
+import { projects } from '../../data/site';
+import Links from '../Links.astro';
+import Shot from '../Shot.astro';
+
+const sizes = '(max-width: 1000px) 94vw, 55vw';
+const widths = [480, 720, 960, 1360];
+---
+
+<section id="mingrove" data-ground="mingrove" aria-labelledby="mingrove-name">
+  <div class="bleed">
+    <div class="words">
+      <h2 class="big" id="mingrove-name"><span data-name="mingrove">{projects.mingrove.name}</span></h2>
+      <p class="lead">A small social network where every account has an authenticator app, and a restored backup never brings back what somebody deleted.</p>
+      <Links id="mingrove" inside />
+      <label>Night<input type="range" min="0" max="100" value="56" aria-label="From night to day" autocomplete="off" />Day</label>
+    </div>
+    <div class="shot">
+      <Shot class="night" src={night} alt="Mingrove’s home page by night" {sizes} {widths} />
+      <Shot class="day" src={day} alt="The same page by day" {sizes} {widths} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .bleed { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr); gap: 2.5rem 4rem; align-items: center; padding: var(--air) 0 var(--air) max(var(--edge), calc(50% - 42.5rem)); }
+  .words { display: grid; gap: 1.75rem; }
+  label { display: flex; align-items: center; gap: 1rem; max-width: 26.25rem; margin-top: .5rem; font-size: 1.125rem; font-weight: 500; }
+  input { flex: 1; min-width: 0; height: 2.75rem; margin: 0; accent-color: var(--on); cursor: ew-resize; }
+  .shot { --split: 56; position: relative; overflow: hidden; aspect-ratio: 1360 / 860; background: #0d1913; border-radius: 16px 0 0 16px; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .shot :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .shot :global(.day) { clip-path: polygon(0 0, calc(var(--split) * 1.16%) 0, calc(var(--split) * 1.16% - 16%) 100%, 0 100%); }
+  @media (max-width: 1000px) {
+    .bleed { grid-template-columns: minmax(0, 1fr); padding-right: var(--edge); }
+    .shot { border-radius: 12px; }
+  }
+</style>
+
+<script>
+  /** Day and night meet in one picture. The slider moves the edge between them, and so does the picture itself. */
+  const shot = document.querySelector<HTMLElement>('#mingrove .shot');
+  const slider = document.querySelector<HTMLInputElement>('#mingrove input');
+  if (shot && slider) {
+    const set = () => shot.style.setProperty('--split', slider.value);
+    const drag = ({ clientX, clientY }: PointerEvent) => {
+      const { left, top, width, height } = shot.getBoundingClientRect();
+      // The edge leans: it is 16% further to the left at the bottom than at the top.
+      slider.value = String(((clientX - left) / width * 100 + (clientY - top) / height * 16) / 1.16);
+      set();
+    };
+    slider.addEventListener('input', set);
+    shot.addEventListener('pointerdown', (event) => { shot.setPointerCapture(event.pointerId); drag(event); });
+    shot.addEventListener('pointermove', (event) => { if (shot.hasPointerCapture(event.pointerId)) drag(event); });
+    set();
+  }
+</script>

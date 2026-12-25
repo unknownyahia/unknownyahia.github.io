@@ -1,0 +1,86 @@
+---
+import drawing from '../../assets/tuhfa-architecture.png';
+import bay from '../../assets/tuhfa-bay.webp';
+import camp from '../../assets/tuhfa-camp.png';
+import coffee from '../../assets/tuhfa-coffee.png';
+import event from '../../assets/tuhfa-event.png';
+import home from '../../assets/tuhfa-home.png';
+import map from '../../assets/tuhfa-map.png';
+import Drawing from '../../components/Drawing.astro';
+import Lines from '../../components/Lines.astro';
+import MapCredit from '../../components/MapCredit.astro';
+import Part from '../../components/Part.astro';
+import Points from '../../components/Points.astro';
+import Results from '../../components/Results.astro';
+import Shot from '../../components/Shot.astro';
+import Project from '../../layouts/Project.astro';
+
+const phones = [
+  { src: home, alt: 'Home in the evening: Where to tonight?' },
+  { src: coffee, alt: 'A coffee roaster by the marina' },
+  { src: event, alt: 'A night market by the harbour, in Arabic' },
+  { src: camp, alt: 'A camp at the edge of the dunes, in Arabic and at night' },
+  { src: map, alt: 'The map at night, in Arabic' },
+];
+---
+
+<Project
+  id="tuhfa"
+  facts={[
+    ['Built with', 'React Native, TypeScript and Firebase'],
+    ['Runs on', 'iPhone, Android and the web'],
+    ['Languages', 'English and Arabic, both complete'],
+    ['Licence', 'MIT'],
+  ]}
+>
+  <Shot slot="behind" class="bay" src={bay} alt="" sizes="100vw" widths={[960, 1440, 2200]} eager />
+  <Fragment slot="lead">A city guide for Qatar, with places, events and fresh updates from people who are there. “quiet cofee in Lusail” and <span lang="ar" dir="rtl" class="asked">«مقهى هادئ في لوسيل»</span> lead to the same answer.</Fragment>
+  <section slot="pictures" class="phones" tabindex="0" aria-label="Five screens of the app" data-scroll>{phones.map(({ src, alt }) => <Shot class="phone" {src} {alt} sizes="(max-width: 1100px) 200px, 16rem" widths={[240, 360, 540, 780]} />)}</section>
+  <p slot="credits" class="credits"><MapCredit /></p>
+
+  <Part title="Worth a look">
+    <Points
+      points={[
+        ['It asks for nothing first', 'Search, map, directions and sharing work without an account. Your position stays on your phone.'],
+        ['Everything published exists twice', 'As a private source, and as a public copy that holds only what everyone may see. One transaction writes both, or neither.'],
+        ['A lost answer does not publish twice', 'A phone can lose its connection after the work is done. The repeat gets the first answer.'],
+        ['Photos forget where they were taken', 'Each one is drawn again from its pixels, so place, time and camera never reach anyone.'],
+      ]}
+    />
+  </Part>
+
+  <Drawing id="tuhfa" src={drawing} alt="How Tuhfa is built: one app, the functions, the private source and the public copy">Only the backend writes what others see. The demo runs all of this in one browser tab.</Drawing>
+
+  <Part title="What was measured">
+    <Results
+      title="What was measured"
+      head={['What was tried', 'What came out']}
+      rows={[
+        ['4,064 real places, each looked up by its name', '99% found in English, 98.6% in Arabic'],
+        ['The same places, with one slip of the finger', '98% found in English, 83% in Arabic'],
+        ['43 promises, broken on purpose in the code', 'A test noticed each'],
+        ['Six journeys on a simulated iPhone 17 and Pixel 7', 'All pass on both'],
+      ]}
+    />
+  </Part>
+
+  <Part title="Not proven yet" close>
+    <Lines
+      lines={[
+        'Nobody has held it in a hand yet. The phones are simulated.',
+        'Everything is ready for a server, and there is none.',
+        'The places you see are samples.',
+        'The Arabic was written with AI, and no native editor has read it.',
+      ]}
+    />
+  </Part>
+</Project>
+
+<style is:global>
+  .behind .bay { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
+</style>
+<style>
+  .asked { white-space: nowrap; }
+  .phones { display: grid; grid-template-columns: repeat(5, minmax(12.5rem, 1fr)); gap: clamp(.75rem, 1.7vw, 1.5rem); overflow-x: auto; }
+  .phones :global(.phone) { width: 100%; aspect-ratio: 390 / 800; object-fit: cover; object-position: 50% 100%; border-radius: 24px; }
+</style>

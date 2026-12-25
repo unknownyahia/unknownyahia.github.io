@@ -1,0 +1,17 @@
+---
+/** One part of a project page, under its heading. */
+interface Props {
+  title: string;
+  /** Belongs closely to the part above it. */
+  close?: boolean;
+}
+const { title, close = false } = Astro.props;
+---
+
+<section data-ground="silver">
+  <div class:list={['wrap stack', { close }]}><h2 class="mid">{title}</h2><slot /></div>
+</section>
+
+<style>
+  .close { padding-top: clamp(.5rem, 1.2vw, 1rem); }
+</style>

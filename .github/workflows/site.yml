@@ -1,0 +1,81 @@
+# Tests every change. What is on main and has passed goes online: https://unknownyahia.github.io/
+# Once, by hand: Settings > Pages > Source: GitHub Actions.
+name: Site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      # Making the pictures in all sizes takes minutes. What has been made once is kept.
+      - uses: actions/cache@v6
+        with:
+          path: node_modules/.astro
+          key: pictures-${{ hashFiles('src/**') }}
+          restore-keys: pictures-
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm run verify
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: what-went-wrong
+          path: test-results
+          if-no-files-found: ignore
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: dist
+
+  # Until somebody has chosen "GitHub Actions" in the settings, there is nowhere to put the site. That is no mistake.
+  ready:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pages: read
+    outputs:
+      pages: ${{ steps.ask.outputs.pages }}
+    steps:
+      - id: ask
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)" = workflow ]; then
+            echo "pages=on" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::The site waits for Settings > Pages > Source: GitHub Actions"
+          fi
+
+  publish:
+    needs: [test, ready]
+    if: needs.ready.outputs.pages == 'on'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v5

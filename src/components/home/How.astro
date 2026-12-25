@@ -1,0 +1,48 @@
+---
+import { me } from '../../data/site';
+
+const log = [
+  ['Eighty tests that had passed hid the one that had failed', 'AERIS', 'Two versions of Node write test results in two forms, and AERIS knew only one. Now a test makes sure that a failed check always shows the test that failed.'],
+  ['“Doha” meant only the old town', 'Tuhfa', '“Restaurants in Doha” left out West Bay and The Pearl. The example in the tests was “museums in Doha”, and the museums are in the old town. Now both are in the tests.'],
+  ['A motor was shown as a battery', 'AERIS', 'The page never asked what kind of part it showed. A motor has its own page now, and a test says that nobody guesses its health.'],
+  ['The scheduled job failed in silence', 'ClearPlate', 'The system recorded every problem and told nobody. Now a health check follows every run and sends a message to the Mac.'],
+  ['White signs on a white sun', 'Tuhfa', 'On the phone, the bell stood on the sun. The test for contrast read words, and a bell is not a word. Now it reads signs, too.'],
+];
+---
+
+<section id="how" data-ground="silver" aria-labelledby="how-name">
+  <div class="wrap stack">
+    <div class="two">
+      <h2 id="how-name">The mistakes stay on the record</h2>
+      <p class="lead">Five of the projects keep a log of what went wrong, why, and what stops it from coming back. The decisions stand beside it, with the ways not taken. By {me.asOf} that made 287 mistakes and 236 decisions.</p>
+    </div>
+    <div class="log">
+      {log.map(([what, where, why], i) => (
+        <details name="log" open={i === 1}>
+          <summary><span>{what}</span><span class="where">{where}</span></summary>
+          <p>{why}</p>
+        </details>
+      ))}
+    </div>
+    <p class="lead mine">The ideas and the direction are mine. Claude Code is my development tool, and it wrote most of the code and the tests.</p>
+  </div>
+</section>
+
+<style>
+  .two { align-items: end; }
+  h2 { font-size: clamp(2.875rem, 5.9vw, 5.25rem); line-height: .98; font-weight: 600; letter-spacing: -.045em; }
+  .log { border-bottom: var(--line); }
+  details { border-top: var(--line); }
+  summary { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .125rem 2rem; padding: .8125rem 0; cursor: pointer; list-style: none; font-size: clamp(1.4375rem, 2.6vw, 2.3125rem); line-height: 1.2; letter-spacing: -.015em; }
+  summary::-webkit-details-marker { display: none; }
+  .where { font-size: 1.125rem; letter-spacing: 0; }
+  details p { max-width: 40em; padding-bottom: 1.25rem; font-size: 1.3125rem; text-wrap: pretty; }
+  .mine { max-width: 33em; }
+
+  /* The answer opens smoothly where the browser can do that. */
+  @supports (interpolate-size: allow-keywords) {
+    details { interpolate-size: allow-keywords; }
+    details::details-content { height: 0; overflow: clip; transition: height .3s ease, content-visibility .3s allow-discrete; }
+    details[open]::details-content { height: auto; }
+  }
+</style>

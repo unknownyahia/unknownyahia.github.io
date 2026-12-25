@@ -1,0 +1,59 @@
+---
+import { projects } from '../../data/site';
+import { most, visits } from '../../data/visits';
+import Links from '../Links.astro';
+
+/** The drawing is 1360 by 252 and is stretched to the width of the page. */
+const [WIDE, HIGH, GAP] = [1360, 252, 9];
+const step = (WIDE + GAP) / visits.length;
+const first = visits[0];
+const last = visits.at(-1);
+---
+
+<section id="clearplate" data-ground="clearplate" aria-labelledby="clearplate-name">
+  <div class="wrap stack">
+    <h2 class="big" id="clearplate-name"><span data-name="clearplate">{projects.clearplate.name}</span></h2>
+    <div class="intro">
+      <p class="lead">What do a county’s food inspections say, and how far can you trust it? It captures the public records of Wake County each week, keeps every version, and shows no figure that stands for fewer than ten places.</p>
+      <Links id="clearplate" inside />
+    </div>
+    <figure>
+      <svg viewBox={`0 0 ${WIDE} ${HIGH}`} preserveAspectRatio="none" role="img" aria-label={`Inspection visits a month in 2024 and 2025. The most were ${most} in January 2024, the fewest 385 in April 2025.`}>
+        {visits.map(({ count, month }, i) => {
+          const high = Math.round((count / most) * HIGH);
+          return <rect class:list={{ on: count === most }} x={(i * step).toFixed(1)} y={HIGH - high} width={(step - GAP).toFixed(1)} height={high} data-says={`${month}: ${count} inspection visits`} />;
+        })}
+      </svg>
+      <figcaption><span data-readout>{first?.month}: {first?.count} inspection visits</span><span>{last?.month}: {last?.count}</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .stack > .big { margin-bottom: -.25rem; }
+  svg { width: 100%; height: clamp(11.25rem, 17.5vw, 15.75rem); touch-action: pan-y; }
+  rect { fill: #35c4ac; }
+  rect.on { fill: #f08a3c; }
+  figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1.5rem; margin-top: .875rem; font-size: 1.125rem; color: #b9cac5; font-variant-numeric: tabular-nums; }
+</style>
+
+<script>
+  /** Point at a month, and the line below says how many visits it had. */
+  const chart = document.querySelector<SVGSVGElement>('#clearplate svg');
+  const readout = document.querySelector('#clearplate [data-readout]');
+  if (chart && readout) {
+    const bars = [...chart.querySelectorAll('rect')];
+    const usual = bars.findIndex((bar) => bar.classList.contains('on'));
+    const show = (at: number) => {
+      bars.forEach((bar, i) => bar.classList.toggle('on', i === at));
+      readout.textContent = bars[at]?.dataset['says'] ?? '';
+    };
+    const point = ({ clientX }: PointerEvent) => {
+      const { left, width } = chart.getBoundingClientRect();
+      show(Math.min(bars.length - 1, Math.max(0, Math.floor(((clientX - left) / width) * bars.length))));
+    };
+    chart.addEventListener('pointermove', point);
+    chart.addEventListener('pointerdown', point);
+    chart.addEventListener('pointerleave', () => show(usual));
+  }
+</script>

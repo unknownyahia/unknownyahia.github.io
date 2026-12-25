@@ -1,0 +1,116 @@
+/* What every page shares: the colours, the letters, the width, the buttons. */
+
+:root {
+  --ink: #0e1e27;
+  --silver: #d7dcde;
+  --bead: #ff5a1f;
+  --edge: clamp(1.25rem, 2.8vw, 2.5rem);
+  --air: clamp(3.375rem, 5vw, 4.5rem);
+  --line: 1.5px solid;
+  --round: 14px;
+}
+
+/* Every project keeps its own two colours: a ground, and what stands on it. */
+[data-ground='silver'] { --bg: #d7dcde; --on: #0e1e27; }
+[data-ground='ink'] { --bg: #0e1e27; --on: #fff; }
+[data-ground='runner'] { --bg: #a9d7f8; --on: #14322a; }
+[data-ground='sanad'] { --bg: #7a1a3a; --on: #fff; }
+[data-ground='khalil'] { --bg: #0e5a60; --on: #f3efe2; }
+[data-ground='aeris'] { --bg: #06343f; --on: #fff; }
+[data-ground='tuhfa'] { --bg: #c2185b; --on: #fff; }
+/* The night sky at the top of Tuhfa’s picture. */
+[data-ground='bay'] { --bg: #17333f; --on: #fff; }
+[data-ground='clearplate'] { --bg: #10201d; --on: #fff; }
+[data-ground='mingrove'] { --bg: #93d8b9; --on: #17382d; }
+[data-ground] { background-color: var(--bg); color: var(--on); }
+
+*, ::before, ::after { box-sizing: border-box; }
+/* Every size on the site is in rem. On a screen wider than 1600 px the whole page grows a little with it. */
+html { font-size: max(100%, .5rem + .5vw); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; min-height: 100svh; display: flex; flex-direction: column; overflow-x: clip; font: 400 1.25rem/1.5 var(--font-text); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+main { display: block; }
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+strong { font-weight: 600; }
+button, input { font: inherit; }
+[lang='ar'] { font-family: system-ui, 'Geeza Pro', 'Segoe UI', 'Noto Sans Arabic', sans-serif; }
+:focus-visible { outline: 3px solid var(--on, var(--ink)); outline-offset: 4px; }
+::selection { background: var(--bead); color: var(--ink); }
+
+/* ---- width and columns ---- */
+.wrap { max-width: 85rem; margin-inline: auto; padding: var(--air) var(--edge); box-sizing: content-box; }
+.stack { display: grid; gap: clamp(1.75rem, 3vw, 2.75rem); }
+.stack > *, .two > * { min-width: 0; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr)); gap: 1.5rem 4rem; }
+/* Four side by side, two by two, or one below the other: never three and one. */
+.fours { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.75rem 2.5rem; }
+@media (max-width: 1099px) { .fours { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 599px) { .fours { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- letters ---- */
+.big { font-size: clamp(3.5rem, 8.1vw, 7.25rem); line-height: .9; font-weight: 600; letter-spacing: -.045em; }
+.mid { font-size: clamp(2.375rem, 4.3vw, 3.875rem); line-height: 1; font-weight: 600; letter-spacing: -.04em; text-wrap: balance; }
+.lead { font-size: clamp(1.3125rem, 1.95vw, 1.75rem); line-height: 1.38; text-wrap: pretty; }
+.fact { font-size: 1.3125rem; text-wrap: pretty; }
+.small { font-size: 1.125rem; line-height: 1.35; }
+/* A project's name in big letters. It begins exactly at the edge of the text below it, whatever its first letter brings along. */
+[data-name] { display: inline-block; }
+[data-name='khalil'], [data-name='mingrove'], .from-r { margin-left: -.05em; }
+[data-name='clearplate'] { margin-left: -.025em; }
+[data-name='sanad'] { margin-left: -.018em; }
+/* The macron of the ī would touch the l beside it. */
+[data-name='khalil'] { letter-spacing: .03em; }
+
+/* ---- a project's name in both alphabets, and what follows it ---- */
+.names { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 2.5rem; }
+.arabic { font-size: clamp(3.375rem, 7.7vw, 6.875rem); width: auto; height: .8em; overflow: visible; }
+.intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.625rem 3.5rem; }
+.intro > .lead { flex: 0 1 var(--measure, 50rem); }
+
+/* ---- buttons ---- */
+.go { display: inline-flex; align-items: center; min-height: 3rem; padding: 0 1.5rem; border: var(--line) currentColor; border-radius: 99px; font-size: 1.125rem; font-weight: 500; transition: background-color .2s, color .2s, border-color .2s; }
+.go.first { background-color: var(--on); color: var(--bg); border-color: var(--on); }
+/* On Tuhfa’s picture a thin shade keeps the words readable wherever a button lands. */
+[data-ground='tuhfa'] .go:not(.first) { background-color: rgb(16 46 59 / .6); }
+@media (hover: hover) {
+  .go:hover, [data-ground='tuhfa'] .go:not(.first):hover { background-color: var(--on); color: var(--bg); border-color: var(--on); }
+  .go.first:hover { background-color: transparent; color: var(--on); }
+}
+
+/* ---- where the data comes from ---- */
+.credits { font-size: 1rem; text-wrap: pretty; }
+.credits a { text-decoration: underline; text-underline-offset: .2em; }
+
+/* ---- for readers of the screen who use their ears ---- */
+.heard { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; z-index: 9; inset: .75rem auto auto .75rem; background: var(--ink); color: #fff; padding: .75rem 1.25rem; border-radius: 99px; font-size: 1.125rem; transform: translateY(-200%); }
+.skip:focus { transform: none; }
+
+/* ---- the row at the top ---- */
+.bar { position: absolute; z-index: 2; inset: 0 0 auto; }
+.bar nav { display: flex; justify-content: space-between; gap: 1rem; padding: 1.125rem max(var(--edge), calc(50% - var(--half, 42.5rem))) 0; font-weight: 500; }
+.bar nav > div { display: flex; gap: clamp(1.125rem, 2.4vw, 1.75rem); }
+.bar a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+@media (hover: hover) {
+  .bar a:hover { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .3em; }
+}
+@media (max-width: 480px) { .bar nav { font-size: 1.125rem; } }
+
+/* ---- motion ---- */
+@keyframes turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  /* From one page to the next, a project's name and its small dial travel along (src/scripts/travel.js). */
+  @view-transition { navigation: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}
+::view-transition-group(*) { animation-duration: .5s; animation-timing-function: cubic-bezier(.3, .7, .15, 1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .3s; }
+
+/* ---- a screenshot ---- */
+.shot { width: 100%; border-radius: var(--round); }

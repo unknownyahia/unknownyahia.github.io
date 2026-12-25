@@ -1,0 +1,119 @@
+---
+/**
+ * The small dial of a project, drawn around 0 0 with a radius of 88 (the runner's: 97).
+ * The movements are plain CSS. src/scripts/clock.ts sets the time and the code, and starts the turning ones at the right second.
+ */
+import { names } from '../data/arabic.json';
+import { coast, places } from '../data/qatar.json';
+import type { Id } from '../data/site';
+import { most, visits } from '../data/visits';
+import { arc, at, range, spoke } from '../lib/geometry';
+
+interface Props { id: Id }
+const { id } = Astro.props;
+
+// One line in al-ṭawīl: وَقَافِلَةٍ كَالخَيْطِ فِي إِبْرَةِ السُّرَى, as the project's verifier cut it. "u" is a short syllable, "-" a long one.
+// Arabic is read from right to left, so the line runs against the clock.
+const LINE = 'u-uu---u--u-u-u-uu---u--u---';
+const syllables = [...LINE].map((kind, i) => {
+  const middle = (-(i + 0.5) * 360) / LINE.length;
+  return kind === '-' ? arc(68, middle - 3.4, middle + 3.4) : `M${at(68, middle)}h0`;
+}).join('');
+
+/** Puts a word of this width into the middle of the dial, on a line at this height. */
+const middle = (wide: number, size: number, y: number) => `translate(${((-wide * size) / 2).toFixed(1)} ${y}) scale(${size})`;
+
+const rotors = [[120, 105], [480, 105], [480, 395], [120, 395]];
+const blade = 'M-88 -10Q-40 -22 0 0Q40 22 88 10Q40 2 0 0Q-40 -2 -88 -10Z';
+---
+
+{id === 'runner' && (
+  <circle r="97" fill="#14322a" />
+  <path d={range(8).map((i) => arc(80, i * 45 + 3, i * 45 + 42)).join('')} fill="none" stroke="#3e6457" stroke-width="11" />
+  <g class="wheel"><g class="tick"><path d={arc(80, 3, 42)} fill="none" stroke="#f18a41" stroke-width="11" /></g></g>
+  <text y="15" font-size="42" font-weight="600" text-anchor="middle" fill="#f6f1e4" data-clock>10:15</text>
+)}
+
+{id === 'sanad' && (
+  <circle r="88" fill="#7a1a3a" />
+  <g fill="none" stroke="#f8dce6" stroke-width="6">
+    {range(5).map((i) => <g transform={`rotate(${i * 72})`}><ellipse class={`ring ring-${i + 1}`} cy="-55" rx="38" ry="15" /></g>)}
+  </g>
+  <path d={names.sanad.path} transform={middle(names.sanad.wide, 0.032, 10)} fill="#f8dce6" />
+)}
+
+{id === 'khalil' && (
+  <circle r="88" fill="#0e5a60" />
+  <path d={syllables} fill="none" stroke="#f3efe2" stroke-width="7" stroke-linecap="round" />
+  <g transform={`rotate(${-180 / LINE.length})`}><g class="reader"><g class="tick"><circle cy="-68" r="8" fill="#f2a93b" /></g></g></g>
+  <path d={names.khalil.path} transform={middle(names.khalil.wide, 0.042, 12)} fill="#f3efe2" />
+)}
+
+{id === 'aeris' && (
+  <circle r="88" fill="#f7b500" />
+  <g transform="scale(.25) translate(-300 -250)" stroke="#06343f">
+    <path d="M120 105L480 395M480 105L120 395" stroke-width="22" stroke-linecap="round" />
+    <g fill="none" stroke-width="7">{rotors.map(([x, y]) => <circle cx={x} cy={y} r="92" />)}</g>
+    <g fill="#06343f" stroke="none">
+      {rotors.map(([x, y]) => <g transform={`translate(${x} ${y})`}><path class="blade" d={blade} /><circle r="18" /></g>)}
+      <path d="M262 140L338 140L364 180L364 320L338 360L262 360L236 320L236 180Z" />
+    </g>
+    <rect x="262" y="180" width="76" height="140" rx="4" fill="#0b4a59" stroke="#fff" stroke-width="7" />
+    <rect x="266" y="241" width="68" height="76" fill="#fff" stroke="none" />
+  </g>
+)}
+
+{id === 'tuhfa' && (
+  <clipPath id="port"><circle r="88" /></clipPath>
+  <circle r="88" fill="#c2185b" />
+  <g clip-path="url(#port)">
+    <path d={coast} fill="#fff" />
+    <path d={places} stroke="#0e6b75" stroke-width="2.6" stroke-linecap="round" />
+  </g>
+)}
+
+{id === 'clearplate' && (
+  <circle r="88" fill="#10201d" />
+  <path d={visits.map(({ count }, i) => spoke(32, 32 + (count / most) * 46, i * 15)).join('')} stroke="#35c4ac" stroke-width="7" />
+  <circle r="22" fill="#fff" />
+  <path d="M-9 0l6 7l12 -14" fill="none" stroke="#0a7565" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+)}
+
+{id === 'mingrove' && (
+  <circle r="88" fill="#93d8b9" />
+  <g fill="none" transform="rotate(-90)">
+    <circle r="71" pathLength="30" stroke="#17382d" stroke-width="11" stroke-dasharray=".4 .6" />
+    <circle class="gone" r="71" pathLength="30" stroke="#93d8b9" stroke-opacity=".78" stroke-width="13" stroke-dasharray="0 30" />
+  </g>
+  <text y="11" font-size="30" font-weight="600" text-anchor="middle" fill="#17382d" data-code>685 414</text>
+)}
+
+<style>
+  text { font-family: var(--font-text); font-variant-numeric: tabular-nums; }
+
+  /* A wheel stands still, jumps, goes a little too far and settles. The outer group jumps, the inner one softens the jump. */
+  .wheel { --step: 45deg; --beat: 2s; animation: turn 16s steps(8) infinite; }
+  .reader { --step: -12.857deg; --beat: 1s; animation: back 28s steps(28) infinite; }
+  .tick { animation: tick var(--beat) infinite; }
+  @keyframes back { to { transform: rotate(-360deg); } }
+  @keyframes tick {
+    0% { transform: rotate(calc(var(--step) * -1)); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+    8% { transform: rotate(calc(var(--step) * .08)); }
+    13%, 100% { transform: rotate(0deg); }
+  }
+
+  .blade { animation: turn 1.5s linear infinite; }
+  .gone { animation: gone 30s steps(30) var(--half-minute, 0s) infinite; }
+  @keyframes gone { from { stroke-dasharray: 0 30; } to { stroke-dasharray: 30 30; } }
+
+  /* Five rings close, one after the other. The last one is filled: this version runs. */
+  .ring-5 { fill: #f8dce6; }
+  .ring-2 { animation: ring-2 9s infinite; }
+  .ring-3 { animation: ring-3 9s infinite; }
+  .ring-4 { animation: ring-4 9s infinite; }
+  .ring-5 { animation: ring-5 9s infinite; }
+  @keyframes ring-2 { 0%, 11% { stroke-opacity: .32; } 13%, 97% { stroke-opacity: 1; } 100% { stroke-opacity: .32; } }
+  @keyframes ring-3 { 0%, 22% { stroke-opacity: .32; } 24%, 97% { stroke-opacity: 1; } 100% { stroke-opacity: .32; } }
+  @keyframes ring-4 { 0%, 33% { stroke-opacity: .32; } 35%, 97% { stroke-opacity: 1; } 100% { stroke-opacity: .32; } }
+  @keyframes ring-5 { 0%, 44% { stroke-opacity: .32; fill-opacity: 0; } 46%, 97% { stroke-opacity: 1; fill-opacity: 1; } 100% { stroke-opacity: .32; fill-opacity: 0; } }
+</style>

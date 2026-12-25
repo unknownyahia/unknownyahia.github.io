@@ -1,0 +1,75 @@
+---
+/**
+ * The watch again, small. It comes when the big one has gone. The dial of the project on the screen stands out,
+ * the bead on the edge shows how far down the page it is, and a click leads back to the top.
+ * It never lies on what somebody reads: on a wide screen it stands in the empty margin, and on others it comes when they scroll back up.
+ */
+import { clockwise } from '../../data/site';
+import { at } from '../../lib/geometry';
+
+const places = clockwise.map((id, i) => {
+  const [x, y] = id === 'runner' ? [0, 0] : at(26, i * 60).split(' ');
+  return { id, x, y };
+});
+---
+
+<a class="small-watch" href="#main" aria-label="Back to the watch at the top">
+  <svg viewBox="-50 -50 100 100" aria-hidden="true">
+    <circle r="49" fill="#a9b5ba" /><circle r="45" fill="#fcfdfd" />
+    {places.map(({ id, x, y }) => <g transform={`translate(${x} ${y})`}><circle class="place" data-place={id} r="10.5" /></g>)}
+    <g class="far"><circle cy="-47" r="5" fill="#ff5a1f" /></g>
+  </svg>
+</a>
+
+<style>
+  .small-watch { position: fixed; z-index: 3; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); width: clamp(3.5rem, 5vw, 4.5rem); aspect-ratio: 1; border-radius: 50%; visibility: hidden; opacity: 0; transform: scale(.6) rotate(-40deg); transition: opacity .3s, transform .4s cubic-bezier(.3, 1.4, .5, 1), visibility 0s .4s; }
+  .small-watch.shown.back { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+  @media (min-width: 1560px) {
+    .small-watch { right: calc((50% - 42.5rem - 4.5rem) / 2); bottom: 1.5rem; width: 4.5rem; }
+    .small-watch.shown { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+  }
+  .small-watch:focus-visible { outline-color: var(--bead); outline-offset: 2px; box-shadow: 0 0 0 2px var(--ink); }
+  svg { overflow: visible; }
+  .place { transition: opacity .25s, transform .3s cubic-bezier(.3, 1.6, .5, 1); }
+  .small-watch[data-at] .place { opacity: .34; transform: scale(.82); }
+  .small-watch[data-at] .place.on { opacity: 1; transform: scale(1.16); }
+  [data-place='sanad'] { fill: #7a1a3a; }
+  [data-place='aeris'] { fill: #f7b500; }
+  [data-place='khalil'] { fill: #0e5a60; }
+  [data-place='tuhfa'] { fill: #c2185b; }
+  [data-place='mingrove'] { fill: #5cbf93; }
+  [data-place='clearplate'] { fill: #35c4ac; }
+  [data-place='runner'] { fill: #14322a; }
+  /* The timeline stands in a rule of its own: in one rule with the animation, the build would join the two, and browsers do not read that. */
+  .far { animation: turn linear both; }
+  @supports (animation-timeline: scroll()) { .far { animation-timeline: scroll(root); } }
+  @media print { .small-watch { display: none; } }
+</style>
+
+<script>
+  const small = document.querySelector<HTMLElement>('.small-watch');
+  const big = document.querySelector('.watch');
+  if (small && big) {
+    new IntersectionObserver(([entry]) => small.classList.toggle('shown', !entry?.isIntersecting)).observe(big);
+
+    let last = scrollY;
+    addEventListener('scroll', () => {
+      if (Math.abs(scrollY - last) < 6) return;
+      small.classList.toggle('back', scrollY < last);
+      last = scrollY;
+    }, { passive: true });
+
+    // The project in the middle of the screen.
+    const places = [...small.querySelectorAll<SVGElement>('[data-place]')];
+    const middle = new IntersectionObserver((entries) => {
+      for (const { isIntersecting, target } of entries) {
+        const id = places.some((place) => place.dataset['place'] === target.id) ? target.id : undefined;
+        if (isIntersecting) {
+          if (id) small.dataset['at'] = id; else delete small.dataset['at'];
+          for (const place of places) place.classList.toggle('on', place.dataset['place'] === id);
+        }
+      }
+    }, { rootMargin: '-50% 0px -50% 0px' });
+    for (const part of document.querySelectorAll('main > section, footer')) middle.observe(part);
+  }
+</script>

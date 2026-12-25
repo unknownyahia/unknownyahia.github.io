@@ -1,0 +1,82 @@
+---
+import app from '../../assets/sanad-app.png';
+import drawing from '../../assets/sanad-architecture.svg';
+import failed from '../../assets/sanad-failed.png';
+import Drawing from '../../components/Drawing.astro';
+import Lines from '../../components/Lines.astro';
+import Part from '../../components/Part.astro';
+import Results from '../../components/Results.astro';
+import Shot from '../../components/Shot.astro';
+import Steps from '../../components/Steps.astro';
+import Project from '../../layouts/Project.astro';
+---
+
+<Project
+  id="sanad"
+  facts={[
+    ['Built with', 'Go, PostgreSQL, Argo CD, Forgejo and Keycloak'],
+    ['Size', 'Seven programs'],
+    ['Runs in', 'A lab on one laptop'],
+    ['Licence', 'MIT'],
+  ]}
+>
+  <Fragment slot="lead">Kubernetes runs whatever somebody has applied. Months later it is hard to say who wanted the version that runs now, who agreed to it, and whether it is the one that was reviewed. With Sanad a change has to pass the review to get in, so the record writes itself.</Fragment>
+  <Shot
+    slot="pictures"
+    class="shot"
+    src={app}
+    alt="The page of an app in Sanad. Five joined rings: requested by dana, approved by mona, merged into main, rolled out to the cluster, running on 2 of 2 Pods"
+    sizes="(max-width: 1440px) 94vw, 85rem"
+    quality={80}
+  />
+
+  <Part title="The way of a change">
+    <Steps
+      steps={[
+        ['A developer asks for it', 'In a form or a small file, and sees exactly what will change.'],
+        ['Somebody else approves it', 'Never the one who asked. The approval counts for this exact commit.'],
+        ['The merge service checks again', 'Approval, policy and the signature of the image, right before the merge. Nobody else can change the branch.'],
+        ['The cluster takes it, and only from there', 'An admission rule refuses it from anybody else, even from an administrator.'],
+        ['It is called Ready when it is proven', 'Every Pod carries the ID of its release, and each one has to be seen ready.'],
+      ]}
+    />
+  </Part>
+
+  <Drawing id="sanad" src={drawing} alt="Sanad’s system architecture: people and clients, the services in Go, the Kubernetes cluster, and the chain of one running version">What was built for Sanad is drawn in red. The numbers follow one change, from the request to the proof.</Drawing>
+
+  <Part title="What was measured">
+    <Results
+      title="What was measured"
+      head={['What was tried', 'What came out']}
+      rows={[
+        ['From the merge until the new version is proven on all three Pods, 30 times', '27.8 seconds in the median'],
+        ['Requests to an app during 60 updates', 'None of 15,633 lost'],
+        ['Faults caused on purpose', '28 kinds. Each ended as it should'],
+        ['Cluster, database, Git server and registry lost at once', 'A new cluster ran after 5.9 minutes'],
+        ['One request a second to the API, for 8 hours', '28,800 of 28,800 good answers'],
+      ]}
+    />
+  </Part>
+
+  <section data-ground="silver">
+    <div class="wrap two fails">
+      <div class="words"><h2 class="mid">When a release fails</h2><p class="lead">The page says what kind of problem it is, and who has to act. The two old Pods go on serving.</p></div>
+      <Shot class="shot" src={failed} alt="The page of an app whose new release is blocked: the fourth ring is broken" sizes="(max-width: 899px) 94vw, 41rem" />
+    </div>
+  </section>
+
+  <Part title="Not proven yet" close>
+    <Lines
+      lines={[
+        'It is a lab. There is no TLS, and nobody is called when an alert fires.',
+        'It runs one kind of app: an HTTP service that keeps no data.',
+        'It checks who has built an image, but does not build any.',
+      ]}
+    />
+  </Part>
+</Project>
+
+<style>
+  .fails { padding-top: 0; gap: 2rem 4rem; align-items: center; }
+  .words { display: grid; gap: 1rem; }
+</style>

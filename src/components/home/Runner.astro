@@ -1,0 +1,73 @@
+---
+import watch from '../../assets/runner-watch.png';
+import Links from '../Links.astro';
+import Shot from '../Shot.astro';
+
+const parts = [
+  ['You', 'Only you start it, stop it and say yes.'],
+  ['The dial', 'One line for each task, and a message when it needs you.'],
+  ['The wheel', 'Turns every 2 seconds and drives eight parts.'],
+  ['The walls', 'An agent reads only its own folder and writes only its own results.'],
+  ['The agents', 'They never see each other’s work.'],
+  ['The folder', 'Finished results are locked, each with its SHA-256.'],
+];
+---
+
+<section id="runner" data-ground="runner" aria-labelledby="runner-name">
+  <div class="wrap run">
+    <div class="words">
+      <h2 class="big" id="runner-name">ARCHĒ<br /><span class="from-r">Runner</span></h2>
+      <p class="lead">Hand it a list of tasks and it drives Claude and Codex agents through them, each behind its own wall. When an agent says “done”, the runner takes that as a claim and tests every file, column and cell.</p>
+      <div class="claim">
+        <p class="head"><strong>“Done” is only a claim</strong><span>Task T4, 24 December</span></p>
+        <div class="turn">
+          <p class="box">Codex A works</p><p class="fault">one column missing</p><p class="box">It adds the column</p>
+          <p class="note">and says done</p><p class="note last">10:15:22 to 10:15:46</p>
+        </div>
+        <p class="small">Only now are the results locked, and the next task may read them.</p>
+      </div>
+      <Links id="runner" inside />
+    </div>
+    <div class="apart">
+      <Shot class="pic" src={watch} alt="The runner drawn as a stopwatch taken apart: glass, dial, gears, walls, agents and the folder of the run" sizes="(max-width: 700px) 90vw, (max-width: 1000px) 55vw, 31vw" widths={[360, 540, 760, 1080, 1514]} />
+      <dl>{parts.map(([name, text]) => <div class="part"><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .run { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8.6fr); gap: 2.75rem 4.5rem; align-items: center; }
+  .words { display: grid; gap: 1.875rem; }
+
+
+  .claim { background: #14322a; color: #f6f1e4; border-radius: var(--round); padding: 1.5rem 1.625rem 1.375rem; display: grid; gap: 1rem; }
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .125rem 1.25rem; }
+  .head span, .note { color: #c5d3cb; }
+  .head span { font-size: 1.125rem; }
+  .turn { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr) minmax(0, 1.12fr); gap: .375rem .625rem; align-items: center; font-size: 1.0625rem; line-height: 1.28; }
+  .box { background: #a9d7f8; color: #14322a; border-radius: 5px; padding: .625rem .6875rem; font-weight: 600; }
+  .fault { color: #f7a668; text-align: center; border-bottom: 2px solid #f18a41; padding-bottom: .375rem; }
+  .last { grid-column: 3; }
+
+  /* Every layer has a line from the drawing to its name. --y is its height in the drawing, --x where the drawing ends there. */
+  .apart { position: relative; --pic: 57%; }
+  .apart :global(.pic) { width: var(--pic); }
+  .part { position: absolute; inset: var(--y) 0 auto 0; padding: .5625rem 0 0 65%; font-size: 1.125rem; line-height: 1.34; }
+  .part::before { content: ''; position: absolute; inset: 0 0 auto calc(57% * var(--x)); border-top: var(--line); }
+  .part:nth-child(1) { --y: 9.5%; --x: 1.01; }
+  .part:nth-child(2) { --y: 22.3%; --x: .895; }
+  .part:nth-child(3) { --y: 38.7%; --x: .895; }
+  .part:nth-child(4) { --y: 52.3%; --x: .895; }
+  .part:nth-child(5) { --y: 70.6%; --x: .88; }
+  .part:nth-child(6) { --y: 87.6%; --x: .94; }
+  dt { font-weight: 600; }
+  dd { text-wrap: balance; }
+
+  @media (max-width: 1000px) { .run { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 700px) {
+    .apart { --pic: 100%; }
+    dl { display: grid; gap: .875rem; margin-top: .875rem; }
+    .part { position: static; padding: 0; }
+    .part::before { display: none; }
+  }
+</style>

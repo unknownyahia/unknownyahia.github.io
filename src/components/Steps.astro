@@ -1,0 +1,17 @@
+---
+/** Steps that follow one another. */
+interface Props {
+  steps: [what: string, how: string][];
+}
+const { steps } = Astro.props;
+---
+
+<ol class={steps.length % 4 === 0 ? 'fours' : 'row'}>{steps.map(([what, how], i) => <li><span class="number" aria-hidden="true">{i + 1}</span><strong>{what}</strong><p>{how}</p></li>)}</ol>
+
+<style>
+  ol { row-gap: 0; }
+  .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); column-gap: 2.5rem; }
+  li { border-top: var(--line); padding: .875rem 0 1.75rem; }
+  .number { display: block; font-size: 3.25rem; line-height: 1.1; font-weight: 600; letter-spacing: -.04em; }
+  strong { display: block; margin: .5rem 0 .375rem; font-size: 1.5625rem; line-height: 1.2; letter-spacing: -.02em; text-wrap: balance; }
+</style>

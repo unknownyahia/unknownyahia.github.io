@@ -1,0 +1,74 @@
+---
+import arabic from '../../assets/aeris-arabic.png';
+import drawing from '../../assets/aeris-architecture.png';
+import batteries from '../../assets/aeris-batteries.png';
+import decisions from '../../assets/aeris-decisions.png';
+import Drawing from '../../components/Drawing.astro';
+import Lines from '../../components/Lines.astro';
+import Part from '../../components/Part.astro';
+import Points from '../../components/Points.astro';
+import Results from '../../components/Results.astro';
+import Shot from '../../components/Shot.astro';
+import Project from '../../layouts/Project.astro';
+
+const half = '(max-width: 899px) 94vw, 41rem';
+---
+
+<Project
+  id="aeris"
+  facts={[
+    ['Built with', 'Java 21, Spring Boot, PostgreSQL, Next.js and three.js'],
+    ['Languages', 'English and Arabic, by day and by night'],
+    ['Starts with', 'One command'],
+    ['Licence', 'MIT'],
+  ]}
+>
+  <Fragment slot="lead">The battery of a large farm drone can weigh more than ten kilograms, and it gets weaker with every flight. At some point somebody has to decide: keep flying it, give it an easier job on the ground, repair it or recycle it. AERIS is a web app for that person.</Fragment>
+  <Fragment slot="pictures">
+    <Shot class="shot" src={batteries} alt="39 batteries as cells, each filled to what is left, in green, orange and red" sizes="(max-width: 1440px) 94vw, 85rem" quality={80} />
+    <div class="two">
+      <Shot class="shot" src={arabic} alt="The page of a battery in Arabic, from right to left: 83 percent are left" sizes={half} />
+      <Shot class="shot" src={decisions} alt="Nine of eleven decisions turned out well: how the decisions of a year went" sizes={half} />
+    </div>
+  </Fragment>
+
+  <Part title="What it promises">
+    <Points
+      points={[
+        ['One number that somebody can check', 'Measured capacity divided by capacity when new, with its plus and minus. Next to it stands what supports it, and what could speak against it.'],
+        ['A person decides', 'AERIS suggests nothing. It asks why, what else was possible and why not that. After 90 days it asks how it went.'],
+        ['A history that nobody can change quietly', 'Every record carries the fingerprint of the one before. A wrong test is crossed out and stays, with the right one next to it.'],
+        ['A passport for the battery', 'From February 2027 the EU wants one for large batteries. AERIS shows its 50 facts, each with its source or as “not known yet”.'],
+      ]}
+    />
+  </Part>
+
+  <Drawing id="aeris" src={drawing} alt="The architecture of AERIS: website, sign-in, one backend with walls inside, PostgreSQL, and the amber line of a measured number">Follow the amber line. It is the way of a measured number, from the test device to a decision and into the passport.</Drawing>
+
+  <Part title="What runs with every check">
+    <Results
+      title="What runs with every check"
+      head={['The part', 'On 25 December 2026']}
+      rows={[
+        ['Tests of the backend, against a real PostgreSQL', '596 passed'],
+        ['Tests of the website', '284 passed'],
+        ['Checks of the rules in the database', '301 passed'],
+        ['Old records that an update has to leave whole', '931 of 931'],
+      ]}
+    />
+  </Part>
+
+  <Part title="Not proven yet" close>
+    <Lines
+      lines={[
+        'No real battery, battery tester or drone was ever connected. The flight is a simulation.',
+        'The test method is a draft that no expert has signed, and no lawyer has read the passport.',
+        'Nobody has opened it on a real phone yet.',
+      ]}
+    />
+  </Part>
+</Project>
+
+<style>
+  .two { gap: clamp(1.25rem, 2vw, 1.75rem); }
+</style>

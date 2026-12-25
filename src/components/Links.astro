@@ -1,0 +1,24 @@
+---
+/** The buttons of a project. A project without public code has no button for it: see `code` in src/data/site.ts. */
+import { pageOf, projects, type Id } from '../data/site';
+
+interface Props {
+  id: Id;
+  /** On the home page: the button that leads to the project's own page. */
+  inside?: boolean;
+}
+const { id, inside = false } = Astro.props;
+const { name, code, live } = projects[id];
+---
+
+{(inside || live || code) && (
+  <p class="links">
+    {live && <a class="go first" href={live.href}>{live.label}</a>}
+    {inside && <a class="go" href={pageOf(id)} aria-label={`Look inside ${name}`}>Look inside</a>}
+    {code && <a class="go" href={code} aria-label={`Code on GitHub: ${name}`}>Code on GitHub</a>}
+  </p>
+)}
+
+<style>
+  .links { display: flex; flex-wrap: wrap; gap: .75rem; }
+</style>

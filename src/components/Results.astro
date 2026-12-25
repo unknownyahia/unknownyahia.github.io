@@ -1,0 +1,23 @@
+---
+/** What was measured or checked, and what came out. */
+interface Props {
+  title: string;
+  head: [string, string];
+  rows: [string, string][];
+}
+const { title, head, rows } = Astro.props;
+---
+
+<table aria-label={title}>
+  <thead><tr>{head.map((text) => <th scope="col">{text}</th>)}</tr></thead>
+  <tbody>{rows.map(([what, result]) => <tr><th scope="row">{what}</th><td>{result}</td></tr>)}</tbody>
+</table>
+
+<style>
+  table { width: 100%; border-collapse: collapse; }
+  th, td { width: 42%; padding: .9375rem 1.5rem 1.0625rem 0; border-top: var(--line); text-align: left; vertical-align: top; font-size: clamp(1.125rem, 1.7vw, 1.5rem); line-height: 1.35; }
+  th { width: 58%; font-weight: 400; }
+  td { padding-right: 0; font-weight: 600; }
+  thead th { border: 0; padding-top: 0; font-size: 1.125rem; }
+  tbody tr:last-child > * { border-bottom: var(--line); }
+</style>

@@ -1,0 +1,66 @@
+---
+/** The frame of every page: its head, the way past the menu, and the scripts that every page needs. */
+import { createHash } from 'node:crypto';
+import { Font } from 'astro:assets';
+import '../styles/site.css';
+import travel from '../scripts/travel.js?raw';
+import { me } from '../data/site';
+
+interface Props {
+  title: string;
+  about: string;
+  /** The ground of the first screen, a name from src/styles/site.css. It is also the colour of the browser around it on a phone. */
+  ground: keyof typeof COLOURS;
+  /** The picture that stands for the page where its link is shared: public/cards/<card>.png. */
+  card?: string;
+  /** What a search engine may know about the page, as schema.org words it. */
+  facts?: Record<string, unknown>;
+  /** A verse on the first screen: its letters are loaded at once, so that nothing moves when they arrive. */
+  verse?: boolean;
+  /** Pages that nobody should find in a search. */
+  hidden?: boolean;
+}
+const COLOURS = { silver: '#d7dcde', runner: '#a9d7f8', sanad: '#7a1a3a', khalil: '#0e5a60', aeris: '#06343f', bay: '#17333f', clearplate: '#10201d', mingrove: '#93d8b9' };
+const { title, about, ground, card = 'home', facts, verse = false, hidden = false } = Astro.props;
+const here = new URL(Astro.url.pathname, Astro.site);
+
+// The one script that has to run before the first drawing. The page's rules allow this text and no other.
+Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(travel).digest('base64')}`);
+---
+
+<!doctype html>
+<html lang="en" data-ground={ground}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={about} />
+    <meta name="author" content={me.name} />
+    <meta name="theme-color" content={COLOURS[ground]} />
+    <meta name="color-scheme" content="light" />
+    {hidden ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={here} />}
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <Font cssVariable="--font-text" preload />
+    <Font cssVariable="--font-verse" preload={verse} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={me.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={about} />
+    <meta property="og:url" content={here} />
+    <meta property="og:image" content={new URL(`/cards/${card}.png`, Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {facts && <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...facts })} />}
+    <script is:inline set:html={travel} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip the menu</a>
+    <slot />
+    <script>
+      import '../scripts/clock';
+    </script>
+  </body>
+</html>

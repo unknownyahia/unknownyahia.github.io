@@ -1,0 +1,77 @@
+---
+import drawing from '../../assets/mingrove-architecture.svg';
+import day from '../../assets/mingrove-day.png';
+import phoneNight from '../../assets/mingrove-phone-night.png';
+import phone from '../../assets/mingrove-phone.png';
+import Drawing from '../../components/Drawing.astro';
+import Lines from '../../components/Lines.astro';
+import Part from '../../components/Part.astro';
+import Points from '../../components/Points.astro';
+import Results from '../../components/Results.astro';
+import Shot from '../../components/Shot.astro';
+import Project from '../../layouts/Project.astro';
+
+const small = '(max-width: 800px) 45vw, 15rem';
+const widths = [240, 360, 540, 780];
+---
+
+<Project
+  id="mingrove"
+  facts={[
+    ['Built with', 'Next.js, React, PostgreSQL and Prisma'],
+    ['Sign-in', 'A password and an authenticator app, for everybody'],
+    ['Runs', 'On your own computer, in Docker'],
+    ['Licence', 'MIT'],
+  ]}
+>
+  <Fragment slot="lead">A small social network. Members post short updates with pictures, reply, like, follow and save. They also stay in control: they can block, mute, report, take their data with them, and leave for good.</Fragment>
+  <div slot="pictures" class="shots">
+    <Shot class="shot" src={day} alt="The home page of Mingrove by day" sizes="(max-width: 800px) 94vw, 53rem" quality={80} />
+    <Shot class="shot phone" src={phone} alt="The feed on a phone" sizes={small} {widths} />
+    <Shot class="shot phone" src={phoneNight} alt="A profile on a phone, by night" sizes={small} {widths} />
+  </div>
+
+  <Part title="What members can count on">
+    <Points
+      points={[
+        ['Every account has a second step', 'Passwords are checked against breached ones. Getting back in without the authenticator takes 72 hours.'],
+        ['Deleted stays deleted', 'A privacy journal keeps deletions and blocks in force, even after a backup is restored.'],
+        ['Blocking works both ways', 'It hides each from the other and removes the follows.'],
+        ['Staff have to say why', 'Every decision carries a reason, and the member is told by email.'],
+      ]}
+    />
+  </Part>
+
+  <Drawing id="mingrove" src={drawing} alt="Mingrove’s architecture: the web client, the Next.js server, PostgreSQL, the worker, and the restore that keeps privacy actions">One change is one transaction, together with its entry in the privacy journal.</Drawing>
+
+  <Part title="What was checked">
+    <Results
+      title="What was checked"
+      head={['The check', 'The result']}
+      rows={[
+        ['Requirements of the OWASP security standard ASVS 5.0, levels 1 and 2', '161 pass, 17 wait, 3 fail, 72 do not apply'],
+        ['Unit, integration and browser tests on 25 December 2026', '53, 80 and 20 passed'],
+        ['Operations in the contract of its API', '82, and tested answers have to match it'],
+      ]}
+    />
+  </Part>
+
+  <Part title="Not proven yet" close>
+    <Lines
+      lines={[
+        'There is no hosted version. It runs on your own computer.',
+        'The security check is my own. No independent reviewer has signed it.',
+        'Uploaded pictures are drawn again, but no virus scanner looks at them.',
+      ]}
+    />
+  </Part>
+</Project>
+
+<style>
+  .shots { display: grid; grid-template-columns: minmax(0, 3.6fr) minmax(0, 1fr) minmax(0, 1fr); gap: 1.75rem; align-items: center; }
+  .shots :global(.phone) { border-radius: 22px; }
+  @media (max-width: 800px) {
+    .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .shots > :global(:first-child) { grid-column: 1 / -1; }
+  }
+</style>

@@ -1,0 +1,75 @@
+---
+/** The watch on the first screen: seven small dials on one face, one for each project. */
+import { clockwise, pageOf, projects } from '../data/site';
+import { range, spoke } from '../lib/geometry';
+import Dial from './Dial.astro';
+
+interface Props {
+  /** Where the dials lead: to the parts of the home page, or to the pages of the projects. */
+  to: 'parts' | 'pages';
+}
+const { to } = Astro.props;
+const numerals = range(12).map((i) => {
+  const minute = (i + 1) * 5;
+  const a = (minute * 6 * Math.PI) / 180;
+  return { minute, x: Math.round(346 * Math.sin(a)), y: Math.round(-346 * Math.cos(a)) };
+});
+---
+
+<div class="watch">
+  <svg class="face" viewBox="-400 -400 800 800" aria-hidden="true">
+    <defs>
+      <path id="under" d="M-110 0A110 110 0 0 0 110 0" /><path id="under-middle" d="M-120 0A120 120 0 0 0 120 0" />
+      <path id="under-phone" d="M-117 0A117 117 0 0 0 117 0" /><path id="under-middle-phone" d="M-126 0A126 126 0 0 0 126 0" />
+    </defs>
+    <circle r="397" fill="#a9b5ba" /><circle r="386" fill="#fcfdfd" />
+    <path d={range(60).filter((i) => i % 5).map((i) => spoke(366, 378, i * 6)).join('')} stroke="#0e1e27" stroke-width="2" />
+    <path d={range(12).map((i) => spoke(364, 378, i * 30)).join('')} stroke="#0e1e27" stroke-width="5" />
+    <g class="numerals">{numerals.map(({ minute, x, y }) => <text x={x} y={y}>{minute}</text>)}</g>
+    <g class="second"><circle cy="-391" r="10" fill="#ff5a1f" /></g>
+  </svg>
+  {clockwise.map((id) => {
+    const r = id === 'runner' ? 97 : 88;
+    const under = id === 'runner' ? '#under-middle' : '#under';
+    return (
+      <a class="dial" data-dial={id} href={to === 'parts' ? `#${id}` : pageOf(id)} aria-label={projects[id].name} aria-describedby={to === 'parts' ? `tell-${id}` : undefined} data-name-of={projects[id].name}>
+        <svg viewBox={`${-r} ${-r} ${2 * r} ${2 * r}`} aria-hidden="true">
+          <text class="label"><textPath href={under} startOffset="50%">{projects[id].name}</textPath></text>
+          <text class="label phone"><textPath href={`${under}-phone`} startOffset="50%">{projects[id].name}</textPath></text>
+          {' '}<Dial id={id} />
+        </svg>
+      </a>
+    );
+  })}
+</div>
+
+<style>
+  .watch { position: relative; aspect-ratio: 1; }
+  .face { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  text { font-family: var(--font-text); font-size: 21px; font-weight: 500; text-anchor: middle; fill: var(--ink); }
+  .numerals text { dominant-baseline: central; }
+  .second { animation: turn 60s linear var(--minute, 0s) infinite; }
+
+  /* The face is 800 wide. A dial stands where its middle is, in hundredths of that. */
+  .dial { position: absolute; left: calc(50% + var(--x) * 1%); top: calc(50% + var(--y) * 1%); width: 22%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; transition: opacity .25s; }
+  .dial svg { width: 100%; height: 100%; overflow: visible; }
+  .dial[data-dim] { opacity: .26; }
+  .dial:focus-visible { outline-color: var(--ink); outline-offset: 2px; }
+  [data-dial='sanad'] { --x: 0; --y: -27; }
+  [data-dial='aeris'] { --x: 23.375; --y: -13.5; }
+  [data-dial='khalil'] { --x: 23.375; --y: 13.5; }
+  [data-dial='tuhfa'] { --x: 0; --y: 27; }
+  [data-dial='mingrove'] { --x: -23.375; --y: 13.5; }
+  [data-dial='clearplate'] { --x: -23.375; --y: -13.5; }
+  [data-dial='runner'] { --x: 0; --y: 0; width: 24.25%; }
+
+  .phone { display: none; }
+  @media (max-width: 599px) {
+    text { font-size: 29px; }
+    /* A little smaller and further out, so that "30" stays clear of the name above it. */
+    .numerals { transform: scale(1.018); }
+    .numerals text { font-size: 22px; }
+    .label { display: none; }
+    .phone { display: block; }
+  }
+</style>

@@ -1,0 +1,25 @@
+---
+import { me, openOnGitHub } from '../../data/site';
+import DataCredit from '../DataCredit.astro';
+import MapCredit from '../MapCredit.astro';
+---
+
+<footer data-ground="ink">
+  <div class="wrap">
+    <p class="call">Check my<br />work.</p>
+    <div class="ways">
+      <p class="fact">{openOnGitHub} Or write to me.</p>
+      <p class="links"><a class="go" href={me.github}>All projects on GitHub</a><a class="go" href={`mailto:${me.email}`}>{me.email}</a></p>
+    </div>
+    <p class="credits">The numbers are as of {me.asOf}. <MapCredit /> <DataCredit /></p>
+  </div>
+</footer>
+
+<style>
+  footer { flex: 1 0 auto; }
+  .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 2rem 4rem; }
+  .call { font-size: clamp(3.75rem, 11vw, 9.875rem); line-height: .88; font-weight: 600; letter-spacing: -.05em; }
+  .ways { display: grid; gap: 1.125rem; max-width: 25rem; }
+  .links { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .credits { flex: 1 0 100%; width: 0; color: #b4c0c5; }
+</style>

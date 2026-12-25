@@ -1,0 +1,63 @@
+---
+import drawing from '../../assets/runner-architecture.webp';
+import Drawing from '../../components/Drawing.astro';
+import Lines from '../../components/Lines.astro';
+import Part from '../../components/Part.astro';
+import Points from '../../components/Points.astro';
+import Steps from '../../components/Steps.astro';
+import Project from '../../layouts/Project.astro';
+---
+
+<Project
+  id="runner"
+  facts={[
+    ['Size', 'One program of 1,300 lines'],
+    ['Agents', 'Two places for Claude, one for each Codex account'],
+    ['Record', 'One file, RUN.json'],
+    ['The wall', '18 or 19 tests for each account, at every start'],
+  ]}
+>
+  <Fragment slot="lead">Hand it a list of tasks and it drives Claude and Codex agents through them. Each one works behind its own wall, and nothing counts as finished until the runner has tested it.</Fragment>
+
+  <Part title="Eight parts on one wheel">
+    <p class="lead say">The large wheel turns every 2 seconds and drives them all. They take each task from the file to the finished result.</p>
+    <Steps
+      steps={[
+        ['It reads the task file', 'Every 30 seconds, whole or not at all.'],
+        ['It asks for your yes', 'Only at the start, for the web and for a new account.'],
+        ['It has new cards read', 'Codex’s points go to the agent as notes. An AI picks its model.'],
+        ['It copies the inputs', 'The agent gets copies, not originals.'],
+        ['It starts and watches', 'On a free place. After 60 silent minutes it starts the agent again.'],
+        ['It tests every “done”', 'Every file, column and cell. If one is missing: back to work.'],
+        ['It waits and goes on', 'A problem stops only its own task.'],
+        ['It writes it down', 'After a stop it goes on from its record.'],
+      ]}
+    />
+  </Part>
+
+  <Drawing id="runner" src={drawing} alt="The architecture of the runner, drawn as a stopwatch taken apart, with a note beside each layer">A stopwatch, taken apart. From the top: you, the dial, the wheel, the walls, the agents and the folder of the run. The dial is only a design so far. Today a plain file shows the same.</Drawing>
+
+  <Part title="When a task cannot go on">
+    <Points
+      points={[
+        ['A usage limit', 'It waits for the reset.'],
+        ['A question', 'It waits for your answer.'],
+        ['No network', 'It tries again by itself.'],
+        ['A stop or a restart', 'It goes on where it was.'],
+      ]}
+    />
+  </Part>
+
+  <Part title="Seen, and not seen yet" close>
+    <div class="two">
+      <div class="side"><h3>Seen with real agents on 24 December 2026</h3><Lines lines={['A stop', 'A question', 'A false “done”']} /></div>
+      <div class="side"><h3>Not seen yet</h3><Lines lines={['The model picker', 'A real usage limit', 'A network cut', 'A run of days']} /></div>
+    </div>
+  </Part>
+</Project>
+
+<style>
+  .say { max-width: 33em; }
+  .side { display: grid; gap: .875rem; align-content: start; }
+  h3 { font-size: 1.3125rem; font-weight: 400; }
+</style>

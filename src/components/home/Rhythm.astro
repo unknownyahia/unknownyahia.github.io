@@ -1,0 +1,29 @@
+---
+/** One foot of a verse: its beats, and below them the letters that are heard. */
+interface Props {
+  /** "u" a short syllable, "-" a long one, "s" a short one where a long one belongs. */
+  beats: string;
+  heard: string;
+}
+// The invisible sign at the end keeps the word on its line: some versions of Safari’s engine draw it lower without it.
+const { beats, heard } = Astro.props;
+---
+
+<div class:list={['foot', `of-${[...beats].reduce((sum, b) => sum + (b === 'u' ? 1 : 2), 0)}`]}>
+  <div class="beats" aria-hidden="true">{[...beats].map((b) => <span class:list={{ long: b !== 'u' }}><i class:list={{ dot: b !== '-', gap: b === 's' }} data-beat></i></span>)}</div>
+  <span class="heard-letters" lang="ar">{`${heard}\u200c`}</span>
+</div>
+
+<style>
+  .foot { flex: 5 1 0; min-width: 0; }
+  .of-7 { flex-grow: 7; }
+  .beats { --dot: clamp(.5625rem, .4rem + .9vw, .875rem); display: flex; }
+  .beats span { position: relative; flex: 1 1 0; }
+  .beats .long { flex-grow: 2; }
+  i { display: block; height: var(--dot); width: calc(100% - var(--dot) * .8); border-radius: 9px; background: currentColor; }
+  .dot { width: var(--dot); }
+  .gap { background: #f2a93b; }
+  /* What the meter wants there: the outline of a long syllable. */
+  span:has(> .gap)::before { content: ''; position: absolute; inset: 0 0 auto; width: calc(100% - var(--dot) * .8); height: var(--dot); border: 1.5px dashed #f2a93b; border-radius: 9px; }
+  .heard-letters { display: block; padding-top: .375rem; font-family: var(--font-verse); font-weight: 400; font-size: clamp(1.25rem, 2.1vw, 1.875rem); line-height: 1.8; color: #bfd9d6; }
+</style>

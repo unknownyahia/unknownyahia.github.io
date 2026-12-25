@@ -1,0 +1,94 @@
+---
+/** The page of a project: its name, what it is, pictures, then whatever its file in src/pages/projects puts in between, and the way to the next one. */
+import ArabicName from '../components/ArabicName.astro';
+import Dial from '../components/Dial.astro';
+import Links from '../components/Links.astro';
+import { everyProject, me, nextOf, pageOf, projects, type Id } from '../data/site';
+import Page from './Page.astro';
+
+interface Props {
+  id: Id;
+  /** Two to four things that somebody who builds software wants to know first. */
+  facts: [what: string, answer: string][];
+}
+const { id, facts } = Astro.props;
+const { name, code, about } = projects[id];
+const next = nextOf(id);
+const behind = Astro.slots.has('behind');
+---
+
+<Page
+  title={`${name}, by ${me.name}`}
+  about={about}
+  ground={id === 'tuhfa' ? 'bay' : id}
+  card={id}
+  verse={id === 'khalil'}
+  facts={{ '@type': 'SoftwareSourceCode', name, description: about, author: { '@type': 'Person', name: me.name, url: Astro.site?.href }, ...(code ? { codeRepository: code } : {}) }}
+>
+  <header class="bar" data-ground={behind ? undefined : id} class:list={{ clear: behind }}>
+    <nav aria-label="Main"><a href="/">{me.name}</a><a href={pageOf(next)}>Next: {projects[next].name}</a></nav>
+  </header>
+  <main id="main">
+    <section class:list={['first', { behind }]} data-ground={id} aria-labelledby="name">
+      <slot name="behind" />
+      <div class="wrap">
+        <div class="names"><h1 id="name" class={id}><span data-name={id} data-travels>{name}</span></h1><ArabicName id={id} /></div>
+        <div class="top">
+          <div class="words"><p class="lead"><slot name="lead" /></p><Links id={id} /></div>
+          <svg class="seal" viewBox="-98 -98 196 196" role="img" aria-label={`The small dial of ${name}`} data-dial={id} data-travels><Dial id={id} /></svg>
+        </div>
+        {!behind && <dl class="facts">{facts.map(([what, answer]) => <div><dt>{what}</dt><dd>{answer}</dd></div>)}</dl>}
+        <slot name="pictures" />
+      </div>
+    </section>
+    {behind && (
+      <section data-ground="silver" aria-label="In short"><div class="wrap low"><dl class="facts">{facts.map(([what, answer]) => <div><dt>{what}</dt><dd>{answer}</dd></div>)}</dl><slot name="credits" /></div></section>
+    )}
+    <slot />
+  </main>
+  <footer data-ground={next}>
+    <div class="wrap">
+      <a class="next" href={pageOf(next)}><span>Next</span> <strong data-name={next}>{projects[next].name}</strong></a>
+      <p class="ways"><a href="/">{everyProject}</a><a href={me.github}>GitHub</a><a href={`mailto:${me.email}`}>{me.email}</a><span>The numbers are as of {me.asOf}.</span></p>
+    </div>
+  </footer>
+</Page>
+
+<style>
+  .bar { background: none; }
+  .first > .wrap { position: relative; padding-top: 6rem; display: grid; gap: clamp(1.75rem, 3.2vw, 3rem); }
+  /* A picture stands behind the first screen. Until it has loaded, its own dark blue does. */
+  .behind { position: relative; background-color: #1b4a58; }
+  .clear { --on: #fff; color: #fff; }
+
+  h1 { font-size: min(15.4vw, 15.5rem); line-height: .9; font-weight: 600; letter-spacing: -.045em; }
+  h1.runner { font-size: min(12.4vw, 12.5rem); }
+  .names :global(.arabic) { font-size: min(14.6vw, 14.6rem); }
+
+  .top { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 2rem 4rem; align-items: center; }
+  .words { display: grid; gap: 1.75rem; }
+  .lead { max-width: 34em; }
+  .seal { width: min(100%, 18.75rem); height: auto; justify-self: end; }
+  .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.125rem 2.5rem; line-height: 1.38; }
+  .facts > div { border-top: var(--line); padding-top: .75rem; }
+  dt { font-size: 1.125rem; }
+  dd { font-weight: 600; text-wrap: pretty; }
+  .low { padding-bottom: 0; display: grid; gap: 1.5rem; }
+
+  footer { flex: 1 0 auto; }
+  footer .wrap { display: grid; gap: clamp(1.75rem, 3vw, 2.75rem); }
+  .next { display: grid; gap: .625rem; }
+  .next span { font-size: clamp(1.3125rem, 1.95vw, 1.75rem); }
+  .next strong { justify-self: start; font-size: clamp(3.75rem, 11vw, 9.875rem); line-height: .9; letter-spacing: -.045em; }
+  @media (hover: hover) { .next:hover span { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .28em; } }
+  .ways { display: flex; flex-wrap: wrap; gap: .25rem 2rem; border-top: var(--line); padding-top: .875rem; font-size: 1.125rem; }
+  .ways a { font-weight: 500; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .28em; min-height: 2.75rem; display: inline-flex; align-items: center; }
+  .ways span { margin-left: auto; align-self: center; }
+  @media (max-width: 800px) {
+    .top { grid-template-columns: minmax(0, 1fr); }
+    .seal { width: 12.5rem; justify-self: start; }
+    .ways span { margin-left: 0; }
+  }
+  @media (max-width: 899px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 599px) { .facts { gap: 1.125rem 1.25rem; font-size: 1.125rem; } dt { font-size: 1rem; } }
+</style>

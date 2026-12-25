@@ -1,0 +1,99 @@
+---
+import drawing from '../../assets/clearplate-architecture.svg';
+import geography from '../../assets/clearplate-geography.png';
+import overview from '../../assets/clearplate-overview.png';
+import DataCredit from '../../components/DataCredit.astro';
+import Drawing from '../../components/Drawing.astro';
+import Lines from '../../components/Lines.astro';
+import Part from '../../components/Part.astro';
+import Points from '../../components/Points.astro';
+import Results from '../../components/Results.astro';
+import Shot from '../../components/Shot.astro';
+import Project from '../../layouts/Project.astro';
+
+const half = '(max-width: 899px) 94vw, 41rem';
+const bands = [
+  { score: '98 to 100', visits: '2,899 visits, 47.0%' },
+  { score: '96 to under 98', visits: '1,899 visits, 30.8%' },
+  { score: '93 to under 96', visits: '1,014 visits, 16.4%' },
+  { score: '90 to under 93', visits: '281 visits, 4.6%' },
+  { score: 'Below 90', visits: 'Two bands, withheld' },
+];
+---
+
+<Project
+  id="clearplate"
+  facts={[
+    ['Built with', 'Python, DuckDB, Parquet and Streamlit'],
+    ['Data', 'Wake County Open Data, CC BY 4.0'],
+    ['Runs', 'Every week, on a Mac'],
+    ['Forecast study', 'Starts on 1 March 2027'],
+  ]}
+>
+  <Fragment slot="lead">It captures the public food-inspection records of Wake County, North Carolina, every week. It keeps each version, publishes only totals that a person has approved, and names the release behind every figure.</Fragment>
+  <div slot="pictures" class="two shots">
+    <Shot class="shot" src={overview} alt="The overview of the dashboard: 406 visits in November 2026, and how visits scored" sizes={half} />
+    <Shot class="shot geography" src={geography} alt="The geography page: the share of visits below 96 in each town, one of them withheld" sizes={half} />
+  </div>
+
+  <Part title="A withheld number looks withheld">
+    <p class="lead say">How 6,167 visits scored in 2025. Below 90 a band stands for fewer than ten places, so it is withheld. Its neighbour is withheld with it, or anybody could work the number out from the total.</p>
+    <div class="scores">
+      <div class="strip" aria-hidden="true">{bands.map((_, i) => <span class={`band band-${i + 1}`}></span>)}</div>
+      <ul>{bands.map(({ score, visits }, i) => <li><span class={`key band-${i + 1}`} aria-hidden="true"></span><span><strong>{score}</strong><br />{visits}</span></li>)}</ul>
+    </div>
+    <p class="credits"><DataCredit /></p>
+  </Part>
+
+  <Drawing id="clearplate" src={drawing} alt="ClearPlate’s architecture: the county’s feeds, one worker, private releases, and the public bundle that the dashboard reads">One worker is the only writer. The dashboard reads nothing but the approved bundle.</Drawing>
+
+  <Part title="How it keeps its word">
+    <Points
+      points={[
+        ['Checked against the source', 'Every pull is compared with the county’s own counts, taken before and after it.'],
+        ['Nothing is written over', 'Every change to a visit becomes a new version, so a question can ask what was known on any past date.'],
+        ['Totals only', 'A published figure stands for at least 10 places. No page names a restaurant.'],
+        ['Forecasts under seal', 'The protocol is fixed before the first one. Both models seal their forecasts before each month begins.'],
+      ]}
+    />
+  </Part>
+
+  <Part title="In the release of 22 December 2026">
+    <Results
+      title="In the release of 22 December 2026"
+      head={['What it holds', 'How much']}
+      rows={[
+        ['Inspections', '83,103'],
+        ['Violations', '318,300'],
+        ['Restaurants, food stands and other places', '4,193'],
+        ['Visits that scored below 96', '22.2% in 2025, down from 42.1% in 2015'],
+      ]}
+    />
+  </Part>
+
+  <Part title="Not proven yet" close>
+    <Lines
+      lines={[
+        'The forecast study has not begun, so there are no results to show.',
+        'It does not rank places, plan inspections or judge food safety.',
+        'It is not affiliated with Wake County or endorsed by it.',
+      ]}
+    />
+  </Part>
+</Project>
+
+<style>
+  .shots { gap: 1.75rem; align-items: start; }
+  .shots :global(.geography) { aspect-ratio: 1440 / 1443; object-fit: cover; object-position: top; }
+  .say { max-width: 35em; }
+  .scores { display: grid; gap: .875rem; }
+  .strip { display: flex; gap: 4px; height: clamp(6.875rem, 12vw, 10.625rem); }
+  .band-1 { flex-grow: 47; background: #0a7565; }
+  .band-2 { flex-grow: 30.8; background: #2ba893; }
+  .band-3 { flex-grow: 16.4; background: #f08a3c; }
+  .band-4 { flex-grow: 4.6; background: #c4581a; }
+  .band-5 { flex-grow: 1.2; background: repeating-linear-gradient(135deg, #4a5960 0 2px, transparent 2px 7px); }
+  ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.625rem), 1fr)); gap: .625rem 1.75rem; line-height: 1.35; }
+  li { display: grid; grid-template-columns: 1.125rem minmax(0, 1fr); gap: 0 .625rem; }
+  .key { height: 1.125rem; margin-top: .25rem; }
+</style>

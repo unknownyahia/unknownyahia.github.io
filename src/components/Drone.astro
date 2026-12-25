@@ -1,0 +1,30 @@
+---
+/** The drone from above, as AERIS draws it. Its battery holds 56%. */
+const rotors = [[120, 105], [480, 105], [480, 395], [120, 395]];
+const blade = 'M-88 -10Q-40 -22 0 0Q40 22 88 10Q40 2 0 0Q-40 -2 -88 -10Z';
+---
+
+<svg viewBox="16 0 568 500" role="img" aria-label="A drone from above, its battery filled to 56 percent">
+  <g stroke-linecap="round"><path d="M120 105L480 395M480 105L120 395" stroke="#2c6370" stroke-width="26" /><path d="M120 105L480 395M480 105L120 395" stroke="#0d4a58" stroke-width="20" /></g>
+  <g fill="#0d4a58" fill-opacity=".6" stroke="#5b93a0" stroke-width="1.5" stroke-dasharray="3 7">{rotors.map(([x, y]) => <circle cx={x} cy={y} r="92" />)}</g>
+  <g fill="#c9dadd">
+    {rotors.map(([x, y], i) => (
+      <g transform={`translate(${x} ${y})${i % 2 ? ' scale(1 -1)' : ''}`}>
+        <path class="blade" d={blade} /><circle r="21" fill="#06343f" stroke="#fff" stroke-width="2.5" /><circle r="7" fill="#fff" />
+      </g>
+    ))}
+  </g>
+  <g stroke="#fff" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M262 148L338 148L360 182L360 318L338 352L262 352L240 318L240 182Z" fill="#06343f" /><path d="M285 148l15 -20 15 20" fill="none" />
+    <rect x="262" y="180" width="76" height="140" rx="4" fill="#0d4a58" />
+  </g>
+  <rect x="264" y="242" width="72" height="76" fill="#d8432f" />
+  <path d="M258 237.5v9M342 237.5v9M258 242h84" stroke="#f7b500" stroke-width="4" />
+  <text x="300" y="290" text-anchor="middle" font-size="26" font-weight="600" fill="#fff">56%</text>
+</svg>
+
+<style>
+  svg { width: 100%; height: auto; }
+  text { font-family: var(--font-text); }
+  .blade { animation: turn 1.5s linear infinite; }
+</style>

@@ -1,0 +1,12 @@
+---
+/** Plain statements, one on each line. */
+interface Props { lines: string[] }
+const { lines } = Astro.props;
+---
+
+<ul>{lines.map((line) => <li>{line}</li>)}</ul>
+
+<style>
+  ul { border-bottom: var(--line); }
+  li { border-top: var(--line); padding: .9375rem 0 1.0625rem; font-size: clamp(1.25rem, 1.9vw, 1.6875rem); line-height: 1.35; text-wrap: pretty; }
+</style>

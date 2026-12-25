@@ -1,0 +1,16 @@
+---
+/**
+ * The name of a project in Arabic letters. It is drawn as a shape: this font keeps the dots of its letters as pieces of their own,
+ * some versions of Safari’s engine put them in the wrong place, and another dot makes another letter.
+ * The bottom of the picture is the line on which the letters stand.
+ */
+import { names } from '../data/arabic.json';
+import { projects, type Id } from '../data/site';
+
+interface Props { id: Id }
+const { id } = Astro.props;
+const shapes: Partial<Record<Id, { wide: number; path: string }>> = names;
+const shape = shapes[id];
+---
+
+{shape && <svg class="arabic" viewBox={`0 -800 ${shape.wide} 800`} role="img" aria-label={projects[id].arabic} lang="ar"><path d={shape.path} fill="currentColor" /></svg>}

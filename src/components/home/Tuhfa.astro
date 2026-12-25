@@ -1,0 +1,40 @@
+---
+import bay from '../../assets/tuhfa-bay.webp';
+import coffee from '../../assets/tuhfa-coffee.png';
+import event from '../../assets/tuhfa-event.png';
+import home from '../../assets/tuhfa-home.png';
+import { projects } from '../../data/site';
+import ArabicName from '../ArabicName.astro';
+import Links from '../Links.astro';
+import Shot from '../Shot.astro';
+
+const { name } = projects.tuhfa;
+const sizes = '(max-width: 899px) 30vw, 13vw';
+const widths = [240, 360, 480, 780];
+---
+
+<section id="tuhfa" data-ground="tuhfa" aria-labelledby="tuhfa-name">
+  <Shot class="bay" src={bay} alt="" sizes="100vw" widths={[960, 1440, 2200]} />
+  <div class="wrap">
+    <div class="names"><h2 class="big" id="tuhfa-name"><span data-name="tuhfa">{name}</span></h2><ArabicName id="tuhfa" /></div>
+    <div class="intro">
+      <p class="lead">Qatar’s gems, as locals know them. One app for iPhone, Android and the web, in English and in Arabic, by day and by night.</p>
+      <Links id="tuhfa" inside />
+    </div>
+    <div class="phones">
+      <Shot class="phone" src={home} alt="Home in the evening: Where to tonight?" {sizes} {widths} />
+      <Shot class="phone" src={coffee} alt="A coffee roaster by the marina" {sizes} {widths} />
+      <Shot class="phone" src={event} alt="A night market by the harbour, in Arabic" {sizes} {widths} />
+    </div>
+  </div>
+</section>
+
+<style>
+  section { position: relative; background-color: #1b4a58; }
+  section :global(.bay) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 42% 100%; }
+  .wrap { position: relative; display: grid; gap: clamp(1.5rem, 2.6vw, 2.25rem); }
+  .intro { --measure: 42.5rem; }
+  .phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.75rem, 1.7vw, 1.5rem); width: 44.5%; }
+  .phones :global(.phone) { width: 100%; aspect-ratio: 390 / 800; object-fit: cover; object-position: 50% 100%; border-radius: clamp(14px, 1.7vw, 24px); }
+  @media (max-width: 899px) { .phones { width: 100%; } }
+</style>
