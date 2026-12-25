@@ -26,8 +26,8 @@ const bands = [
   facts={[
     ['Built with', 'Python, DuckDB, Parquet and Streamlit'],
     ['Data', 'Wake County Open Data, CC BY 4.0'],
-    ['Runs', 'Every week, on a Mac'],
-    ['Forecast study', 'Starts on 1 March 2027'],
+    ['Captures', 'Every week, on a Mac'],
+    ['Forecast study', 'Planned to start on 1 March 2027'],
   ]}
 >
   <Fragment slot="lead">It captures the public food-inspection records of Wake County, North Carolina, every week. It keeps each version, publishes only totals that a person has approved, and names the release behind every figure.</Fragment>
@@ -75,6 +75,7 @@ const bands = [
     <Lines
       lines={[
         'The forecast study has not begun, so there are no results to show.',
+        'A full restore has not yet been rehearsed on the Mac that runs it.',
         'It does not rank places, plan inspections or judge food safety.',
         'It is not affiliated with Wake County or endorsed by it.',
       ]}
@@ -84,7 +85,7 @@ const bands = [
 
 <style>
   .shots { gap: 1.75rem; align-items: start; }
-  .shots :global(.geography) { aspect-ratio: 1440 / 1443; object-fit: cover; object-position: top; }
+  .shots :global(.geography) { aspect-ratio: 1440 / 1462; object-fit: cover; object-position: top; }
   .say { max-width: 35em; }
   .scores { display: grid; gap: .875rem; }
   .strip { display: flex; gap: 4px; height: clamp(6.875rem, 12vw, 10.625rem); }
