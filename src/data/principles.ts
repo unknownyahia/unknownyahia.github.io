@@ -141,7 +141,7 @@ export const mistakes: Mistake[] = [
     what: 'White signs on a white sun',
     where: 'Tuhfa',
     steps: [
-      'On the phone, the bell stood on the sun, white on white.',
+      'On a simulated phone, the bell stood on the sun, white on white.',
       'The test for contrast read words, and a bell is not a word.',
       'The corners of the pictures stay calm, and a sign on a picture has dark glass behind it.',
       'The test reads signs now, too, in every light.',
