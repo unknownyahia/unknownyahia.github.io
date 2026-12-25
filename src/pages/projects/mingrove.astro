@@ -34,10 +34,10 @@ const widths = [240, 360, 540, 780];
   <Part title="What members can count on">
     <Points
       points={[
-        ['Every account has a second step', 'Passwords are checked against breached ones. Getting back in without the authenticator takes 72 hours.'],
+        ['Every account has a second step', 'Passwords are checked against breached ones. Getting back in without the authenticator or a recovery code takes 72 hours.'],
         ['Deleted stays deleted', 'A privacy journal keeps deletions and blocks in force, even after a backup is restored.'],
         ['Blocking works both ways', 'It hides each from the other and removes the follows.'],
-        ['Staff have to say why', 'Every decision carries a reason, and the member is told by email.'],
+        ['Staff have to say why', 'Every decision carries a reason. A member whose post or account they act on is told why, by email.'],
       ]}
     />
   </Part>
@@ -50,7 +50,7 @@ const widths = [240, 360, 540, 780];
       head={['The check', 'The result']}
       rows={[
         ['Requirements of the OWASP security standard ASVS 5.0, levels 1 and 2', '161 pass, 17 wait, 3 fail, 72 do not apply'],
-        ['Unit, integration and browser tests on 25 December 2026', '53, 80 and 20 passed'],
+        ['Unit, integration and browser tests in CI on 24 December 2026', '53, 80 and 20 passed'],
         ['Operations in the contract of its API', '82, and tested answers have to match it'],
       ]}
     />
@@ -62,6 +62,7 @@ const widths = [240, 360, 540, 780];
         'There is no hosted version. It runs on your own computer.',
         'The security check is my own. No independent reviewer has signed it.',
         'Uploaded pictures are drawn again, but no virus scanner looks at them.',
+        'Nobody but me has used it yet: there are no members, and no test with real people.',
       ]}
     />
   </Part>
