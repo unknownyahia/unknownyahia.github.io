@@ -6,6 +6,7 @@ import Drawing from '../../components/Drawing.astro';
 import Lines from '../../components/Lines.astro';
 import Part from '../../components/Part.astro';
 import Points from '../../components/Points.astro';
+import Results from '../../components/Results.astro';
 import Shot from '../../components/Shot.astro';
 import Steps from '../../components/Steps.astro';
 import Project from '../../layouts/Project.astro';
@@ -66,10 +67,23 @@ import Project from '../../layouts/Project.astro';
     />
   </Part>
 
+  <Part title="Its longest run so far">
+    <Results
+      title="Its longest run so far"
+      head={['My own work, begun on 25 December 2026', 'After 18 hours']}
+      rows={[
+        ['Tasks done', '32 of 36. The run was not over yet'],
+        ['Tasks that joined while it worked', '23'],
+        ['Times that Codex reached its limit', '4. Its tasks waited, and went on by themselves'],
+        ['Checks of one AI’s work by the other', '11, and each one found something'],
+      ]}
+    />
+  </Part>
+
   <Part title="Seen, and not seen yet" close>
     <div class="two">
-      <div class="side"><h3>Seen with real agents on 24 December 2026</h3><Lines lines={['A stop', 'A question', 'A false “done”']} /></div>
-      <div class="side"><h3>Not seen yet</h3><Lines lines={['The public edition with real agents. So far, only its tests have run.', 'The model picker', 'A real usage limit', 'A network cut', 'A run of days']} /></div>
+      <div class="side"><h3>Seen with real agents since 24 December 2026</h3><Lines lines={['A stop', 'A question', 'A false “done”', 'The model picker', 'A usage limit of Codex']} /></div>
+      <div class="side"><h3>Not seen yet</h3><Lines lines={['The public edition with real accounts. Both programs start behind its walls, up to the sign-in.', 'A usage limit of Claude', 'A network cut', 'A run of days']} /></div>
     </div>
   </Part>
 </Project>
