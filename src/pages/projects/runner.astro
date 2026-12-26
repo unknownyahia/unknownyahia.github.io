@@ -1,9 +1,12 @@
 ---
 import drawing from '../../assets/runner-architecture.webp';
+import night from '../../assets/runner-night.png';
+import question from '../../assets/runner-question.png';
 import Drawing from '../../components/Drawing.astro';
 import Lines from '../../components/Lines.astro';
 import Part from '../../components/Part.astro';
 import Points from '../../components/Points.astro';
+import Shot from '../../components/Shot.astro';
 import Steps from '../../components/Steps.astro';
 import Project from '../../layouts/Project.astro';
 ---
@@ -12,12 +15,20 @@ import Project from '../../layouts/Project.astro';
   id="runner"
   facts={[
     ['Size', 'One program of 1,300 lines'],
-    ['Agents', 'Two places for Claude, one for each Codex account'],
+    ['Agents', 'Two places for Claude, one for Codex'],
     ['Record', 'One file, RUN.json'],
-    ['The wall', '18 or 19 tests for each account, at every start'],
+    ['The wall', '17 to 19 tests for each account, at every start'],
   ]}
 >
   <Fragment slot="lead">Hand it a list of tasks and it drives Claude and Codex agents through them. Each one works behind its own wall, and nothing counts as finished until the runner has tested it.</Fragment>
+  <Shot
+    slot="pictures"
+    class="shot"
+    src={night}
+    alt="The run as a dial, at 01:50 in the night. Claude has reached its limit and rests until 02:40, Codex works on, and 3 of 9 tasks are done"
+    sizes="(max-width: 1440px) 94vw, 85rem"
+    quality={80}
+  />
 
   <Part title="Eight parts on one wheel">
     <p class="lead say">The large wheel turns every 2 seconds and drives them all. They take each task from the file to the finished result.</p>
@@ -25,7 +36,7 @@ import Project from '../../layouts/Project.astro';
       steps={[
         ['It reads the task file', 'Every 30 seconds, whole or not at all.'],
         ['It asks for your yes', 'Only at the start, for the web and for a new account.'],
-        ['It has new cards read', 'Codex’s points go to the agent as notes. An AI picks its model.'],
+        ['It has new tasks checked', 'Codex’s points go to the agent as notes. An AI picks its model.'],
         ['It copies the inputs', 'The agent gets copies, not originals.'],
         ['It starts and watches', 'On a free place. After 60 silent minutes it starts the agent again.'],
         ['It tests every “done”', 'Every file, column and cell. If one is missing: back to work.'],
@@ -35,9 +46,16 @@ import Project from '../../layouts/Project.astro';
     />
   </Part>
 
-  <Drawing id="runner" src={drawing} alt="The architecture of the runner, drawn as a stopwatch taken apart, with a note beside each layer">A stopwatch, taken apart. From the top: you, the dial, the wheel, the walls, the agents and the folder of the run. The dial is only a design so far. Today a plain file shows the same.</Drawing>
+  <Drawing id="runner" src={drawing} alt="The architecture of the runner, drawn as a stopwatch taken apart, with a note beside each layer">A stopwatch, taken apart. From the top: you, the dial, the wheel, the walls, the agents and the folder of the run. The dial, the wheel and the walls are one file of code each.</Drawing>
 
-  <Part title="When a task cannot go on">
+  <section data-ground="silver">
+    <div class="wrap two asks">
+      <div class="words"><h2 class="mid">When a task has a question</h2><p class="lead">The others go on. The dial shows the question and writes the command for your answer. You paste it yourself, because the screen can only show.</p></div>
+      <Shot class="shot" src={question} alt="The dial by day. A task asks which color you like most, with a field for the answer, and another one wants to join and asks for the web" sizes="(max-width: 899px) 94vw, 41rem" />
+    </div>
+  </section>
+
+  <Part title="When a task cannot go on" close>
     <Points
       points={[
         ['A usage limit', 'It waits for the reset.'],
@@ -51,13 +69,15 @@ import Project from '../../layouts/Project.astro';
   <Part title="Seen, and not seen yet" close>
     <div class="two">
       <div class="side"><h3>Seen with real agents on 24 December 2026</h3><Lines lines={['A stop', 'A question', 'A false “done”']} /></div>
-      <div class="side"><h3>Not seen yet</h3><Lines lines={['The model picker', 'A real usage limit', 'A network cut', 'A run of days']} /></div>
+      <div class="side"><h3>Not seen yet</h3><Lines lines={['The public edition with real agents. So far, only its tests have run.', 'The model picker', 'A real usage limit', 'A network cut', 'A run of days']} /></div>
     </div>
   </Part>
 </Project>
 
 <style>
   .say { max-width: 33em; }
+  .asks { gap: 2rem 4rem; align-items: center; }
+  .words { display: grid; gap: 1rem; }
   .side { display: grid; gap: .875rem; align-content: start; }
   h3 { font-size: 1.3125rem; font-weight: 400; }
 </style>

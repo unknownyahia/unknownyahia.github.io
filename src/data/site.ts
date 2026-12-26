@@ -26,8 +26,8 @@ export interface Project {
 const all = {
   runner: {
     name: 'ARCHĒ Runner',
-    // The address goes here once the repository is public, for example 'https://github.com/unknownyahia/arche-runner'.
-    code: null,
+    code: 'https://github.com/unknownyahia/runner',
+    live: { href: 'https://github.com/unknownyahia/runner#readme', label: 'Watch the film' },
     tell: '“Done” is only a claim until it has been tested. The wheel turns every two seconds, and the time is Qatar’s.',
     about: 'A runner for AI agents. It drives Claude and Codex through a list of tasks, each behind its own wall, and tests every “done” before it counts.',
   },
